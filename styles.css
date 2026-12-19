@@ -1349,3 +1349,12 @@ h1 { font-weight: 700; }
 .public-duerp i { color: var(--bleu-azur); margin-right: 8px; }
 .hero-content { max-width: 780px; }
 .public-duerp { max-width: 960px; }
+
+/* --- Photos dans les cartes d'offres (19/12) --- */
+.offre-card { overflow: hidden; padding-top: 0; }
+.offre-photo { margin: 0 -32px 0; height: 190px; overflow: hidden; position: relative; }
+.offre-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,67,89,0) 40%, rgba(25,67,89,.35)); }
+.offre-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform .8s var(--ease-doux), filter .8s; filter: saturate(.85); }
+.offre-card:hover .offre-photo img { transform: scale(1.1); filter: saturate(1); }
+.offre-card .offre-icon { position: relative; z-index: 1; margin-top: -28px; background: var(--blanc); box-shadow: var(--shadow); }
+@media (max-width: 768px) { .offre-photo { height: 160px; } }
