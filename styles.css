@@ -265,7 +265,7 @@ p { line-height: 1.75; color: var(--text-secondary); }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: url('https://images.pexels.com/photos/7978473/pexels-photo-7978473.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat;
+  background: url('https://images.pexels.com/photos/4487362/pexels-photo-4487362.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat;
 }
 .hero-bg::after {
   content: '';
@@ -1056,3 +1056,27 @@ footer {
 /* Grille d'offres en 2 colonnes (page Prévention) */
 .offres-grid.offres-grid-2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 768px) { .offres-grid.offres-grid-2 { grid-template-columns: 1fr; } }
+
+/* --- Accueil et page Prévention plus compacts (19/12) --- */
+.hero { min-height: 72vh; }
+.hero-content { padding: 48px 32px; }
+.hero-badge { margin-bottom: 20px; }
+.hero h1 { font-size: clamp(2rem, 3.8vw, 3rem); margin-bottom: 18px; }
+.hero-text { margin-bottom: 28px; }
+.hero-scroll { bottom: 20px; }
+.impact { padding-top: 72px; padding-bottom: 72px; }
+.impact-grid { grid-template-columns: 5fr 7fr; gap: 48px; }
+.impact-image { aspect-ratio: 3/2; }
+.prevention-hero { padding: 116px 32px 48px; }
+.public-cible { padding: 32px 36px; margin-bottom: 40px; }
+.public-cible .section-title { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 4px; }
+.public-tags { margin-top: 16px; gap: 10px; }
+.tag { padding: 6px 16px; font-size: 0.85rem; }
+.public-duerp { margin-top: 18px; font-weight: 600; color: var(--bleu-fonce); }
+@media (max-width: 1024px) {
+  .impact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .hero { min-height: 0; }
+  .public-cible { padding: 24px 20px; }
+}
