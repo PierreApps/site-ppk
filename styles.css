@@ -1052,3 +1052,7 @@ footer {
   .hero-buttons { flex-direction: column; }
   .cta-buttons { flex-direction: column; align-items: center; }
 }
+
+/* Grille d'offres en 2 colonnes (page Prévention) */
+.offres-grid.offres-grid-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 768px) { .offres-grid.offres-grid-2 { grid-template-columns: 1fr; } }
