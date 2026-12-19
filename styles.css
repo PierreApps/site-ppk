@@ -1138,3 +1138,103 @@ footer {
   .contact-layout .contact-form-wrap { padding: 28px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .contact-direct a:hover { transform: none; } }
+
+/* ===========================
+   REDESIGN – MOTION LÉGER (19/12)
+   Même univers bleu, animations douces.
+   =========================== */
+:root {
+  --bleu-pastel: #e6f1f7;
+  --bleu-pastel-2: #d4e7f1;
+  --bleu-ciel: #7dd3f0;
+  --ease-doux: cubic-bezier(.22,.61,.36,1);
+}
+b.count { font-weight: inherit; font-variant-numeric: tabular-nums; }
+
+/* Barre de progression de lecture sous le menu */
+.scroll-progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); background: linear-gradient(90deg, var(--bleu-azur), var(--bleu-ciel)); pointer-events: none; }
+#header.scrolled { background: rgba(255,255,255,0.85); }
+
+/* Liens du menu : soulignement qui glisse */
+.nav-links a { position: relative; }
+.nav-links a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--bleu-azur); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-doux); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+/* Boutons : reflet lumineux au survol */
+.btn { position: relative; overflow: hidden; isolation: isolate; transition: transform .3s var(--ease-doux), box-shadow .3s var(--ease-doux), background .3s, color .3s, border-color .3s; }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s var(--ease-doux); }
+.btn:hover::before { transform: translateX(120%); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--bleu-ciel); outline-offset: 3px; }
+
+/* Hero : zoom lent de la photo, bulles bleues, entrée en cascade */
+.hero-bg { animation: heroZoom 18s var(--ease-doux) both; }
+@keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero-orbs { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hero-orbs span { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .35; background: var(--bleu-ciel); animation: flotte 14s ease-in-out infinite alternate; }
+.hero-orbs span:nth-child(1) { width: 320px; height: 320px; top: -80px; right: 12%; }
+.hero-orbs span:nth-child(2) { width: 220px; height: 220px; bottom: -60px; right: 35%; background: #a9d8ee; animation-duration: 18s; }
+.hero-orbs span:nth-child(3) { width: 160px; height: 160px; top: 30%; left: -40px; background: #5fb3d6; animation-duration: 22s; }
+@keyframes flotte { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,-24px) scale(1.12); } }
+.hero-content > * { animation: monte .8s var(--ease-doux) both; }
+.hero-content > *:nth-child(2) { animation-delay: .12s; }
+.hero-content > *:nth-child(3) { animation-delay: .24s; }
+@keyframes monte { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.hero-badge i { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Apparitions au défilement plus douces */
+.fade-in { transform: translateY(24px); transition: opacity .8s var(--ease-doux), transform .8s var(--ease-doux); }
+
+/* Image impact : léger cadre bleu décalé */
+.impact-image { position: relative; overflow: visible; box-shadow: none; }
+.impact-image::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--bleu-pastel-2), var(--bleu-pastel)); z-index: 0; transition: transform .5s var(--ease-doux); }
+.impact-image img { position: relative; z-index: 1; border-radius: var(--radius-lg); box-shadow: var(--shadow-hover); }
+.impact-image:hover::before { transform: translate(-6px,-6px); }
+
+/* Bloc chiffre choc : bulles qui respirent */
+.choc::before { animation: respire 9s ease-in-out infinite alternate; }
+.choc::after { animation: respire 12s ease-in-out infinite alternate-reverse; }
+@keyframes respire { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+/* Cartes chiffres : survol vivant */
+.stat-item { border-left-width: 0; position: relative; overflow: hidden; }
+.stat-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--bleu-azur), var(--bleu-ciel)); transition: width .4s var(--ease-doux); }
+.stat-item:hover { transform: translateY(-3px); box-shadow: var(--shadow); background: var(--bleu-pastel); }
+.stat-item:hover::before { width: 6px; }
+.stat-item i { width: 36px; height: 36px; margin-top: 0; border-radius: 10px; background: var(--blanc); display: flex; align-items: center; justify-content: center; transition: transform .4s var(--ease-doux); }
+.stat-item:hover i { transform: rotate(-8deg) scale(1.08); }
+
+/* Cartes offres : bordure dégradée, icône qui bouge */
+.offre-card { position: relative; transition: transform .4s var(--ease-doux), box-shadow .4s var(--ease-doux); }
+.offre-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(125,211,240,.12), transparent 40%); opacity: 0; transition: opacity .4s; }
+.offre-card:hover::after { opacity: 1; }
+.offre-icon { transition: transform .4s var(--ease-doux); }
+.offre-card:hover .offre-icon { transform: translateY(-4px) rotate(-6deg); }
+.offre-list li i { transition: transform .3s var(--ease-doux); }
+.offre-card:hover .offre-list li i { transform: scale(1.15); }
+
+/* Structures (Pour qui ?) : léger survol */
+.public-line span { transition: transform .3s var(--ease-doux), color .3s; display: inline-block; }
+.public-line span:hover { transform: translateY(-2px); color: var(--bleu-fonce); }
+
+/* Photo de Pierre */
+.pierre-photo { transition: transform .5s var(--ease-doux), box-shadow .5s; }
+.pierre-photo:hover { transform: translateY(-4px); }
+
+/* Formulaire : champs plus doux */
+.form-group input, .form-group textarea, .form-group select { transition: border-color .3s, box-shadow .3s, background .3s; background: #fbfdfe; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { box-shadow: 0 0 0 4px rgba(125,211,240,.25); background: var(--blanc); }
+.contact-steps li { transition: transform .3s var(--ease-doux); }
+.contact-steps li:hover { transform: translateX(4px); }
+
+/* Pied de page : liens qui glissent */
+footer a { transition: color .3s, padding-left .3s var(--ease-doux); }
+.footer-col ul a:hover { padding-left: 4px; }
+
+/* Respect des préférences : aucune animation si l'utilisateur les a désactivées */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .fade-in { opacity: 1; transform: none; }
+  .hero-orbs { display: none; }
+}

@@ -146,34 +146,50 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+
   // ===========================
-  // FORMULAIRE LEAD MAGNET (Formspree)
+  // MOTION LÉGER (désactivé si « réduire les animations »)
   // ===========================
-  const leadForm = document.getElementById('lead-form');
-  if (leadForm) {
-    leadForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      const btn = this.querySelector('button');
-      const originalText = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi…';
-      try {
-        const response = await fetch(this.action, {
-          method: 'POST',
-          body: new FormData(this),
-          headers: { 'Accept': 'application/json' }
-        });
-        if (!response.ok) throw new Error('server');
-        this.reset();
-        btn.innerHTML = '✓ Inscription reçue, merci !';
-        btn.style.background = '#2d9e6b';
-        btn.style.color = '#fff';
-      } catch (err) {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
-        alert('Une erreur est survenue. Vous pouvez écrire directement à Pierre.kine@proton.me.');
-      }
-    });
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Barre de progression de lecture
+  const progress = document.querySelector('.scroll-progress');
+  if (progress) {
+    const majProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.setProperty('--progress', max > 0 ? (window.scrollY / max).toFixed(3) : 0);
+    };
+    window.addEventListener('scroll', majProgress, { passive: true });
+    majProgress();
   }
 
+  // Compteurs animés (80 %, 22 millions)
+  const compteurs = document.querySelectorAll('.count[data-count]');
+  if (!reduceMotion && compteurs.length) {
+    const obsCount = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target; obsCount.unobserve(el);
+        const cible = parseInt(el.dataset.count, 10); const debut = performance.now(); const duree = 1400;
+        const pas = (t) => {
+          const k = Math.min((t - debut) / duree, 1); const e = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(cible * e);
+          if (k < 1) requestAnimationFrame(pas);
+        };
+        el.textContent = '0'; requestAnimationFrame(pas);
+      });
+    }, { threshold: 0.6 });
+    compteurs.forEach(el => obsCount.observe(el));
+  }
+
+  // Halo lumineux qui suit la souris sur les cartes
+  if (!reduceMotion) {
+    document.querySelectorAll('.offre-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
 });
