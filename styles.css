@@ -1339,3 +1339,13 @@ footer a { transition: color .3s, padding-left .3s var(--ease-doux); }
   .impact-image img { transform: none !important; }
   .cta-bulles, .hero-spot { display: none; }
 }
+
+/* --- Police unique + retouches (19/12, 3) --- */
+h1, h2, h3, h4, .choc-amount, .pierre-name { font-family: 'DM Sans', sans-serif; letter-spacing: -0.02em; }
+h1 { font-weight: 700; }
+.choc-amount { font-weight: 700; letter-spacing: -0.03em; }
+.accent { font-style: normal; color: var(--bleu-ciel); }
+.public-duerp { margin: -12px auto 40px; max-width: 760px; text-align: center; font-weight: 600; font-size: 1.05rem; color: var(--bleu-fonce); }
+.public-duerp i { color: var(--bleu-azur); margin-right: 8px; }
+.hero-content { max-width: 780px; }
+.public-duerp { max-width: 960px; }
