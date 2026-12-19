@@ -1085,7 +1085,7 @@ footer {
 .choc { padding-top: 64px; padding-bottom: 64px; }
 .choc-amount { font-size: clamp(3rem, 8vw, 5.5rem); }
 .choc-label { margin-bottom: 20px; }
-.choc-text { margin-bottom: 28px; }
+.choc-text { margin-bottom: 0; }
 .constat { padding-top: 72px; padding-bottom: 72px; }
 .constat-grid { grid-template-columns: 1fr; gap: 0; }
 .constat-stats { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; grid-auto-flow: column; gap: 16px 24px; margin-bottom: 36px; }
