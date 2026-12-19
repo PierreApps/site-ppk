@@ -147,19 +147,32 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ===========================
-  // FORMULAIRE LEAD MAGNET
+  // FORMULAIRE LEAD MAGNET (Formspree)
   // ===========================
   const leadForm = document.getElementById('lead-form');
   if (leadForm) {
-    leadForm.addEventListener('submit', function (e) {
+    leadForm.addEventListener('submit', async function (e) {
       e.preventDefault();
       const btn = this.querySelector('button');
-      btn.textContent = '✓ Reçu !';
-      btn.style.background = '#2d9e6b';
-      setTimeout(() => {
-        btn.textContent = 'Recevoir les outils';
-        btn.style.background = '';
-      }, 3000);
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi…';
+      try {
+        const response = await fetch(this.action, {
+          method: 'POST',
+          body: new FormData(this),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) throw new Error('server');
+        this.reset();
+        btn.innerHTML = '✓ Inscription reçue, merci !';
+        btn.style.background = '#2d9e6b';
+        btn.style.color = '#fff';
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+        alert('Une erreur est survenue. Vous pouvez écrire directement à Pierre.kine@proton.me.');
+      }
     });
   }
 
