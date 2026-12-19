@@ -368,29 +368,34 @@
   <div class="contact-hero">
     <span class="section-label" style="color:rgba(255,255,255,0.6);">Parlons-en</span>
     <h1>Échanger sur votre situation</h1>
-    <p style="color:#fff; font-weight:600; font-size:1.05rem;">Vous souhaitez mettre en place une démarche de prévention, afin de :</p>
-    <div class="contact-avantages">
-      <div class="avantage-item">
-        <i class="fas fa-check-circle"></i>
-        <span>Préserver la santé et l'efficacité de vos équipes</span>
-      </div>
-      <div class="avantage-item">
-        <i class="fas fa-check-circle"></i>
-        <span>Réduire le coût des arrêts liés aux TMS</span>
-      </div>
-    </div>
-    <p style="color:rgba(255,255,255,0.75); max-width:520px; margin:0 auto;">Contactez-moi et décrivez votre demande : je vous ferai une proposition personnalisée.</p>
+    <p class="contact-hero-text">Décrivez votre demande : je vous réponds sous 48 h avec une proposition personnalisée.</p>
   </div>
 
   <section class="section contact-form-section">
     <div class="container">
-      <div class="contact-form-wrap fade-in">
+      <div class="contact-layout">
+      <aside class="contact-aside fade-in">
+        <div class="contact-steps">
+          <h3>Comment ça se passe</h3>
+          <ol>
+            <li><span>1</span><div><strong>Vous décrivez votre demande</strong><p>En quelques lignes, via le formulaire.</p></div></li>
+            <li><span>2</span><div><strong>On échange 15 minutes</strong><p>Par téléphone ou en visio, pour comprendre votre terrain.</p></div></li>
+            <li><span>3</span><div><strong>Je vous envoie un devis</strong><p>Une proposition adaptée à vos équipes.</p></div></li>
+          </ol>
+        </div>
+        <div class="contact-direct">
+          <h3>Vous préférez écrire directement ?</h3>
+          <a href="mailto:Pierre.kine@proton.me"><i class="fas fa-envelope"></i> Pierre.kine@proton.me</a>
+          <a href="https://www.linkedin.com/in/pierre-prévention-kinésithérapie" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+        </div>
+      </aside>
+      <div class="contact-form-wrap fade-in fade-in-delay-1">
         <div class="form-title">
-          <h2>Décrivez votre demande</h2>
-          <p>Je vous réponds sous 48 h avec une proposition adaptée.</p>
+          <h2>Votre demande</h2>
+          
         </div>
 
-        <!-- ⚙️ Formspree : remplace XXXX par ton ID après inscription sur formspree.io -->
+        <!-- Formulaire envoyé par Formspree vers la boîte mail de Pierre -->
         <form id="contact-form" action="https://formspree.io/f/xaqgwzko" method="POST">
           <!-- Champ caché : redirection après envoi -->
           <input type="hidden" name="_subject" value="Nouvelle demande PPK – Pierre Prévention Kiné" />
@@ -431,9 +436,32 @@
               <option>Autre</option>
             </select>
           </div>
+<div class="form-row">
+<div class="form-group">
+<label for="effectif">Nombre de salariés</label>
+<select id="effectif" name="effectif">
+<option value="">Sélectionnez</option>
+<option>1 à 10</option>
+<option>11 à 49</option>
+<option>50 à 249</option>
+<option>250 et plus</option>
+</select>
+</div>
+<div class="form-group">
+<label for="besoin">Votre besoin</label>
+<select id="besoin" name="besoin">
+<option value="">Sélectionnez</option>
+<option>Sensibilisation thématique</option>
+<option>Analyse de poste / observation de terrain</option>
+<option>Bilans kinésithérapiques et suivi</option>
+<option>Gymnastique préventive</option>
+<option>Je ne sais pas encore</option>
+</select>
+</div>
+</div>
           <div class="form-group">
             <label for="message">Votre demande</label>
-            <textarea id="message" name="message" placeholder="Décrivez votre situation, le nombre de salariés, vos problématiques…" required></textarea>
+            <textarea id="message" name="message" placeholder="Décrivez votre situation : vos postes, vos difficultés, vos attentes…" required></textarea>
           </div>
           <div class="form-submit">
             <button type="submit" class="btn btn-primary">
@@ -447,6 +475,7 @@
           <h3>Message envoyé !</h3>
           <p>Merci pour votre message. Pierre vous répondra sous 48h avec une proposition personnalisée.</p>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -499,7 +528,7 @@
   <section class="section">
     <div class="container-narrow">
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Données collectées</h3>
-      <p style="margin-bottom:24px;">Lors de l'utilisation du formulaire de contact, les données suivantes sont collectées : nom, prénom, email, téléphone, nom de l'entreprise, secteur d'activité et message. Ces données sont utilisées uniquement pour répondre à votre demande.</p>
+      <p style="margin-bottom:24px;">Lors de l'utilisation du formulaire de contact, les données suivantes sont collectées : nom, prénom, email, téléphone, nom de l'entreprise, secteur d'activité, nombre de salariés, besoin et message. Ces données sont utilisées uniquement pour répondre à votre demande.</p>
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Finalité</h3>
       <p style="margin-bottom:24px;">Les données collectées servent exclusivement à établir un devis ou un échange commercial avec PPK. Elles ne sont jamais cédées à des tiers. Les formulaires sont transmis par le service Formspree (Formspree Inc., États-Unis), qui agit comme sous-traitant pour l'envoi des messages.</p>
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Conservation</h3>
