@@ -253,8 +253,8 @@ document.addEventListener('DOMContentLoaded', function () {
       box.addEventListener('pointerleave', () => { box.style.setProperty('--ry', '0deg'); box.style.setProperty('--rx', '0deg'); });
     });
 
-    // Boutons magnétiques (souris uniquement)
-    if (window.matchMedia('(pointer: fine)').matches) {
+    // Boutons magnétiques : désactivés à la demande de Pierre (19/12)
+    if (false) {
       document.querySelectorAll('.btn').forEach(btn => {
         btn.addEventListener('pointermove', (e) => {
           const r = btn.getBoundingClientRect();

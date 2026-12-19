@@ -1360,3 +1360,4 @@ h1 { font-weight: 700; }
 @media (max-width: 768px) { .offre-photo { height: 160px; } }
 .offre-photo { height: 110px; }
 @media (max-width: 768px) { .offre-photo { height: 100px; } }
+.offre-photo.photo-haut img { object-position: center 15%; }
