@@ -1358,3 +1358,5 @@ h1 { font-weight: 700; }
 .offre-card:hover .offre-photo img { transform: scale(1.1); filter: saturate(1); }
 .offre-card .offre-icon { position: relative; z-index: 1; margin-top: -28px; background: var(--blanc); box-shadow: var(--shadow); }
 @media (max-width: 768px) { .offre-photo { height: 160px; } }
+.offre-photo { height: 110px; }
+@media (max-width: 768px) { .offre-photo { height: 100px; } }
