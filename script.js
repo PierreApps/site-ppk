@@ -146,21 +146,123 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+
   // ===========================
-  // FORMULAIRE LEAD MAGNET
+  // MOTION LÉGER (désactivé si « réduire les animations »)
   // ===========================
-  const leadForm = document.getElementById('lead-form');
-  if (leadForm) {
-    leadForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const btn = this.querySelector('button');
-      btn.textContent = '✓ Reçu !';
-      btn.style.background = '#2d9e6b';
-      setTimeout(() => {
-        btn.textContent = 'Recevoir les outils';
-        btn.style.background = '';
-      }, 3000);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Barre de progression de lecture
+  const progress = document.querySelector('.scroll-progress');
+  if (progress) {
+    const majProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.setProperty('--progress', max > 0 ? (window.scrollY / max).toFixed(3) : 0);
+    };
+    window.addEventListener('scroll', majProgress, { passive: true });
+    majProgress();
+  }
+
+  // Compteurs animés (80 %, 22 millions)
+  const compteurs = document.querySelectorAll('.count[data-count]');
+  if (!reduceMotion && compteurs.length) {
+    const obsCount = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target; obsCount.unobserve(el);
+        const cible = parseInt(el.dataset.count, 10); const debut = performance.now(); const duree = 1400;
+        const pas = (t) => {
+          const k = Math.min((t - debut) / duree, 1); const e = 1 - Math.pow(1 - k, 3);
+          const dec = parseInt(el.dataset.decimales || '0', 10);
+          el.textContent = k < 1 ? (cible * e).toFixed(dec).replace('.', ',') : String(cible);
+          if (k < 1) requestAnimationFrame(pas);
+        };
+        el.textContent = '0'; requestAnimationFrame(pas);
+      });
+    }, { threshold: 0.6 });
+    compteurs.forEach(el => obsCount.observe(el));
+  }
+
+  // Halo lumineux qui suit la souris sur les cartes
+  if (!reduceMotion) {
+    document.querySelectorAll('.offre-card').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
     });
   }
 
+  // ===========================
+  // MOTION POUSSÉ
+  // ===========================
+  // Titres révélés mot à mot
+  const titres = document.querySelectorAll('.anime-mots, .section-title, .pierre-name, .constat-action h3, .prevention-hero h1, .contact-hero h1, .actu-hero h1, .cta-inner h2');
+  titres.forEach(t => {
+    let i = 0;
+    [...t.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const sp = document.createElement('span'); sp.className = 'mot'; sp.style.setProperty('--i', i++); sp.textContent = part; frag.appendChild(sp);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+        n.classList.add('mot'); n.style.setProperty('--i', i++);
+      }
+    });
+    t.classList.remove('fade-in');
+  });
+  const obsRevele = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add(en.target.classList.contains('section-label') ? 'label-actif' : 'revele'); obsRevele.unobserve(en.target); } });
+  }, { threshold: 0.3 });
+  titres.forEach(t => reduceMotion ? t.classList.add('revele') : obsRevele.observe(t));
+  document.querySelectorAll('.section-label').forEach(l => reduceMotion ? l.classList.add('label-actif') : obsRevele.observe(l));
+
+  // Cascade pour les blocs qui contiennent des éléments animés
+  document.querySelectorAll('.public-cible, .approche-band').forEach(b => {
+    if (!b.classList.contains('fade-in')) b.classList.add('fade-in');
+  });
+  triggerFadeIns();
+
+  if (!reduceMotion) {
+    // Parallaxe du haut de page + projecteur qui suit la souris
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY < window.innerHeight) hero.style.setProperty('--para', (window.scrollY * 0.35).toFixed(1) + 'px');
+      }, { passive: true });
+      hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+        hero.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+      });
+    }
+
+    // Image inclinée en 3D au survol
+    document.querySelectorAll('.impact-image').forEach(box => {
+      box.addEventListener('pointermove', (e) => {
+        const r = box.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        box.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+        box.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+      });
+      box.addEventListener('pointerleave', () => { box.style.setProperty('--ry', '0deg'); box.style.setProperty('--rx', '0deg'); });
+    });
+
+    // Boutons magnétiques : désactivés à la demande de Pierre (19/12)
+    if (false) {
+      document.querySelectorAll('.btn').forEach(btn => {
+        btn.addEventListener('pointermove', (e) => {
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1) + 'px');
+          btn.style.setProperty('--by', ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px');
+        });
+        btn.addEventListener('pointerleave', () => { btn.style.setProperty('--bx', '0px'); btn.style.setProperty('--by', '0px'); });
+      });
+    }
+  }
 });

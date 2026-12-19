@@ -29,6 +29,7 @@
      HEADER
      =========================== -->
 <header id="header">
+  <div class="scroll-progress" aria-hidden="true"></div>
   <nav class="nav-container">
 
     <!-- Logo -->
@@ -42,7 +43,6 @@
       <a href="#" data-nav="accueil" class="active">Accueil</a>
       <a href="#" data-nav="prevention">Prévention en entreprise</a>
       <a href="#" data-nav="actualites">Actualités</a>
-      <a href="#" data-nav="outils">Outils gratuits</a>
       <a href="#" data-nav="contact">Contact</a>
     </div>
 
@@ -68,7 +68,6 @@
     <a href="#" data-nav="accueil">Accueil</a>
     <a href="#" data-nav="prevention">Prévention en entreprise</a>
     <a href="#" data-nav="actualites">Actualités</a>
-    <a href="#" data-nav="outils">Outils gratuits</a>
     <a href="#" data-nav="contact">Contact</a>
     <a href="#" class="btn btn-primary" data-nav="contact">Échanger sur votre situation</a>
   </div>
@@ -83,22 +82,17 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-bg"></div>
+    <div class="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="hero-spot" aria-hidden="true"></div>
     <div class="hero-content">
       <div class="hero-badge">
         <i class="fas fa-circle"></i>
         Kinésithérapie préventive B2B
       </div>
-      <h1>Réduisez les arrêts de travail et améliorez la performance de vos équipes grâce à la kinésithérapie préventive</h1>
-      <p class="hero-text">Des interventions personnalisées, ciblées et immédiatement applicables dans votre entreprise.</p>
-      <div class="hero-buttons">
-        <a href="#" class="btn btn-white" data-scroll="section-impact">Découvrir mes solutions</a>
-        <a href="#" class="btn btn-white-outline" data-nav="contact">Échanger sur votre situation</a>
-      </div>
+      <h1 class="anime-mots">Vos équipes en <em class="accent">mouvement</em>,<br/>pas en arrêt.</h1>
+      <p class="hero-text">Prévention des TMS en entreprise par un kinésithérapeute : sensibilisations, analyses de poste et bilans, adaptés à votre terrain.</p>
     </div>
-    <div class="hero-scroll">
-      <i class="fas fa-chevron-down"></i>
-      <span>Défiler</span>
-    </div>
+    <div class="vague vague-bas vague-gris" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path class="v1" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/><path class="v2" d="M0,50 C240,10 480,90 720,50 C960,10 1200,90 1440,50 L1440,80 L0,80 Z"/></svg></div>
   </section>
 
   <!-- IMPACT -->
@@ -106,12 +100,12 @@
     <div class="container">
       <div class="impact-grid">
         <div class="impact-image fade-in">
-          <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dirigeant satisfait d'avoir investi dans la santé de ses salariés" loading="lazy" />
+          <img src="https://images.pexels.com/photos/36552175/pexels-photo-36552175.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Salarié portant un carton dans un entrepôt" loading="lazy" />
         </div>
         <div class="impact-content fade-in fade-in-delay-2">
           <span class="section-label">Optimisation des coûts</span>
-          <h2 class="section-title">Vous souhaitez optimiser les coûts de votre entreprise ?<br/>Investissez dans la Kinésithérapie préventive</h2>
-          <p class="section-subtitle">Des solutions efficaces, adaptées à votre terrain pour réduire les coûts liés aux troubles musculo-squelettiques.</p>
+          <h2 class="section-title">Investissez dans la prévention,<br/>pas dans les arrêts.</h2>
+          <p class="section-subtitle">Des actions concrètes, adaptées à votre terrain, pour agir sur les troubles musculo-squelettiques avant qu'ils ne deviennent des arrêts.</p>
           <div class="btn-group">
             <a href="#" class="btn btn-primary" data-nav="prevention">Découvrir mes solutions</a>
           </div>
@@ -122,12 +116,13 @@
 
   <!-- SECTION CHOC -->
   <section class="section choc">
+    <div class="vague vague-haut vague-gris" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path class="v1" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/><path class="v2" d="M0,50 C240,10 480,90 720,50 C960,10 1200,90 1440,50 L1440,80 L0,80 Z"/></svg></div>
     <div class="choc-inner fade-in">
-      <div class="choc-amount"><span>20 000 €</span> à <span>100 000 €</span></div>
-      <p class="choc-label">coût moyen d'un arrêt de travail lié aux TMS</p>
-      <p class="choc-text">Nous offrons des solutions tangibles et mesurables pour réduire ces coûts colossaux</p>
-      <a href="#" class="btn btn-white" data-nav="prevention">Découvrir mes solutions</a>
+      <div class="choc-amount"><span>Plus de <b class="count" data-count="80">80</b> %</span></div>
+      <p class="choc-label">des maladies professionnelles reconnues en France sont des TMS (source : <a href="https://www.inrs.fr/risques/tms-troubles-musculosquelettiques/statistiques.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">INRS</a>)</p>
+      <p class="choc-text">Chaque arrêt pèse sur vos équipes, votre organisation et vos cotisations. La prévention commence avant la douleur.</p>
     </div>
+    <div class="vague vague-bas vague-blanc" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path class="v1" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/><path class="v2" d="M0,50 C240,10 480,90 720,50 C960,10 1200,90 1440,50 L1440,80 L0,80 Z"/></svg></div>
   </section>
 
   <!-- CONSTAT TMS -->
@@ -139,35 +134,28 @@
           <h2 class="section-title fade-in fade-in-delay-1">Les TMS : un coût invisible mais massif</h2>
           <div class="constat-stats">
             <div class="stat-item fade-in fade-in-delay-1">
-              <i class="fas fa-euro-sign"></i>
-              <p><strong>15 milliards €</strong> par an en France</p>
+              <i class="fas fa-calendar-xmark"></i>
+              <p><strong>22 millions</strong> de journées de travail perdues par an (<a href="https://www.cramif.fr/sites/default/files/2021-09/Depliant-toutes-entreprises-agir-avec-tms-pros-assurance-maladie-risques-professionnels-cramif.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Assurance Maladie</a>)</p>
             </div>
             <div class="stat-item fade-in fade-in-delay-2">
-              <i class="fas fa-clock"></i>
-              <p>Arrêts longs et récidivants</p>
+              <i class="fas fa-euro-sign"></i>
+              <p><strong>2 milliards €</strong> de cotisations par an pour les entreprises (<a href="https://www.cramif.fr/sites/default/files/2021-09/Depliant-toutes-entreprises-agir-avec-tms-pros-assurance-maladie-risques-professionnels-cramif.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Assurance Maladie</a>)</p>
             </div>
             <div class="stat-item fade-in fade-in-delay-3">
-              <i class="fas fa-chart-line-down"></i>
-              <p>Baisse de productivité</p>
+              <i class="fas fa-arrow-trend-down"></i>
+              <p><strong>Baisse de productivité</strong> : absences, gestes ralentis, remplacements</p>
             </div>
             <div class="stat-item fade-in fade-in-delay-4">
               <i class="fas fa-sitemap"></i>
-              <p>Désorganisation interne</p>
+              <p><strong>Désorganisation interne</strong> : plannings à revoir, charge reportée sur les collègues</p>
             </div>
           </div>
-          <p style="font-size:1.15rem; font-weight:700; color:var(--bleu-fonce); margin-bottom:36px;">Mais savez-vous que la majorité sont évitables ?!</p>
-          <p style="margin-bottom:28px;">Choisissez LA prévention adaptée à votre entreprise.</p>
-          <div class="btn-group fade-in">
-            <a href="#" class="btn btn-primary" data-nav="prevention">Découvrir mes solutions</a>
-            <a href="#" class="btn btn-outline" data-nav="contact">Échanger sur votre situation</a>
-          </div>
-        </div>
-        <div>
-          <div class="constat-highlight fade-in fade-in-delay-2">
-            <i class="fas fa-shield-heart" style="font-size:2.5rem; color:rgba(255,255,255,0.7); margin-bottom:24px;"></i>
-            <h3>Agir avant, c'est gagner après</h3>
-            <p>La prévention kinésithérapique réduit significativement les TMS, améliore le bien-être des équipes et augmente la productivité globale de l'entreprise.</p>
-            <a href="#" class="btn btn-white" data-nav="contact">Prendre contact</a>
+          <div class="constat-action fade-in">
+            <h3><i class="fas fa-shield-heart"></i> Agir avant, c'est gagner après</h3>
+            <div class="btn-group">
+              <a href="#" class="btn btn-primary" data-nav="prevention">Découvrir mes solutions</a>
+              <a href="#" class="btn btn-outline" data-nav="contact">Échanger sur votre situation</a>
+            </div>
           </div>
         </div>
       </div>
@@ -180,20 +168,18 @@
       <div class="pierre-grid">
         <div class="pierre-photo-wrap fade-in">
           <div class="pierre-photo">
-            <img src="data:image/jpeg;base64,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" alt="Pierre – Kinésithérapeute Préventeur" />
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAE2ATYDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAAAgABAwQFBgcI/8QAPBAAAQQBAwIEBAYBAgQGAwAAAQACAxEhBBIxBUEGEyJRBzJhcRQjM0KBkaEVUiRiscEIFiU0U3LR8PH/xAAZAQEAAwEBAAAAAAAAAAAAAAAAAQIDBAX/xAAiEQEBAAIDAAMBAQEBAQAAAAAAAQIRAyExBBJBIjITUWH/2gAMAwEAAhEDEQA/APZiNpFHlBtbuc407t9lMAZBuxX/AEQFg3+wIQA7c1gLB6Rz9knOwdufYKRoG131/wAIct4GBygZrfzGuNggeyJg9HoNn2RP37QTzzaEBmwEYKA4Q5ziaAJGEzWvBAec2mDnbaqiBgoozxnF2gFxaHucDQx/KZoDnNFYGU/Mjic37pzTSLORyB3QIktAc3PP8Jv21izlOHFpdjLcogAY7A9J4QRtc0ROA+fdkp+27NJraG2cZCIZbTCM9kCdReHX9UxLmENNH6pNZbgL5FAIHNdbiBQBygOQNc6ro97VPX69umaMF4HzEdgqvVuv9K0Onk8/XQxuA43Xlebn4q9J0mq1hneSflaRwVHY9J1XU9KdKNXDK17foUul9W0WpbTJWl1+6+fvFnxL0ztWJ+hNeySqeD8j/uFzH/nnq0m4sLYBu3eg8H6K31S+t3zsiADngElSRuD/AFBwIXzd0P4payDY7XOMxqi4uXrfg/xt0/qsbT+KibwAN1FLEO5be8hOSLo8oIpY5MteHfYoqaXbjyoB8tJQHA+qLG76J3AG0C4amfwCOyXcBEfZALc5RHlM0eoUiP1QABhM7IP0RuFUmcMFAzcikNVyiApNVsPugZ9kBMMAUE7N1ZTMGECIxlMHGkRtMRYKBOzklJMkglBAeHYJrNBQyucHZHzG8dlJHg0LNILO9xAsVYQA97i37nNBFJuYMNLheUzst8wHI7e6IvwXfbBQO4gwhvfsK4TW0E0MEDnsicWSgC6dWSMJotu4trvm0Eo2mNwBrGELTiy3AFcJ9rq/+pSt23JG1xN4ygQNNLQB/SYbXiy0W3uiduoZFVRQyNJPowP+qARQO4jvlFVWzsM/UJFrizyyPVaeRpYbsZQRUd1kWd3dO0APBGAeUTnBxa6wBdEIJGU75jXdBB1CbUR06DYGtGSQvKPHvxOn6a/UaCOJr33RdG7hdJ8TPF/T+i9IliGqa7UkECMHP3XzJ4j62/WzHy4g03lwuypmOxueLvF8XUoGMELYiBwOf5PcrhNXrZNRPuvHFBTabTO1DvU1xvui1GjihBDXFxWnUNWoC6mgUPsETnFoqyCeFNpIg6MmRvo4Dh2Kq6r0OoO3AcIeLEADXgTPoHur2n1kujkaYJnA8hzXUsJ0sjjtskexRMkcG5//AIlg9J6N8TfEXRogI9U+YO48x26v7XceDPjbqH6hsfWomhhNb2jheBRyu2OBNknCKJ8jc0q/UfcXh7rmh67oxqtBK17e4B4WsDVFfM/wR8dQdG1x0etcRDNQBvAK+ktHqYdXE2aGRr43CwQq2aE4F5RZSbdhNe0m1AQrlIihaTgLCI3ikDXYCXY2nFHHdLikAkDCRGMJ7ukjj1e6AOQBWULSMg9ijfVbuKTFvrJ7FAux9jwmo1/lOGmq/pOcCj2KAXNBAPCSThgBJAJJFEYBwU3zPBbQLDR+oUxY1u7NoQA4EEAbu6CMgEOshG0NI28kcWkxoDTjcdyZ0ZdK3aa7/dAUrflcBZPNJMzYI54SO1sgAJIROA2+YCPT2tA0Zc3eMGsAInC5WDDdw7IKLZd1+k5u0+40wge6By3bl5xwUqcHnbwMhIO9RDwD/wBEURIAx9DaBpDY3HuhPqIAdQGaRRUPRYOa5QuAbhos90AnaB6gCSqHWNbH07QO1c5GxoN5oK51CaLS6GSed7WNiySSvnz45fED/UdnRumyubC07pXNPzH2STscd8ROqO654i1OpjI8rdQI9gucb04T655hIEbOSoGTT6ljY4rOcgd1sO6V1GDRMMO4tmGexJU3KY1rhhclZkMcOjlINvcaaR91ndJEP410WsIaLu3dwvQ/C3g2fUxB+sY8MI5AUXi74c63aJdI3c0DGKP+VneSbb/8cpN6cB1V8EepeIHAxH5SFjagW6mra1Xh7qmll8qXRzXfO01/al0nhvqMzxuge0XyQtZnjP1heLLK+MPy9jbu3Ef0hZBI84FLsNH4Vnk3O2OxgGsKw/w+7c5rWUR/+8KmXPi0nxMvXIsiBhoNO9qmMIigbuNFws/RbGs0H4Oy5ue4WTOHSW0g3wBSnHPaufFcUMEhYQWEgg8r0X4d/EfrXQ+oRwSz+fpHEBzHngfReb7DGQDg91NC9vnNskC8kK+tsa+4Oh9Th6poIdVA4Fr27sFXiQQQfZeF/wDh/wCra+bq02iZM+XRBgrdw3HZe5WLOcWqa0g4PdEHFpCEbdxzgcFOOAgIm3YTEkphwf4SJoHmygdlirPJRYst9lHYJA47pw4WD9UDjO8FNITQcOCk87ZDWeQmc/0bSLQG/nHshA9Tb5PKQka2Qd/cBMXPLiMYOCgd4AcRfBSTTPoN3AWkgctLXBwNsKfAFexu/dCzcGUTkHFpNJJBdWR/SAmEv3HApDZBG0WeAia23gt47ontAdxWUAxAlxGMcJ2gbHEmr5CAtc0h4P0RGtuMEc2gNrS4AAdu6jIJIA98Uiie4NJHzDslLYcwiwbBQIsDnbydu3Fe6aO9pt3AtOWksJvuE/lgO3tJoijaAYwzyjg2CkTtkJI9LspNoPDu15BQusXY54CDkfi26WPwnqZQO9gBy+S+sTOm1b3HuV9V/GOeOHwbqny2bFNI97XyxJpZJ3ea0HbfJV8fEyPQfg/4Ri1p/Gahhe0nAK9id4R0GoEMLYmMijyBWVhfCPRvg8NwOeKJXocGGgt5XByZXLJ6nFjrFD0/Q6XTwGBkADGcYTzwacxG4m19VajYdzqaclSDS7g7cFaTpP2cr1HQaN7g92njc0e4CyJOm6Kbc1sLWbsXS6jqenDAWE2spkbYzs+bv9lnlvbfHVc1qOhs0zS1raYTd+y5fqfSTPM50DgCMEjC9O1I/ERARkEcFYHU9EC5ztoBHJ91SrTvp5vL4bkc5z9Q7dnKpa/w5FJHUIDXDhd3NGLdz9lmyspxwrY52KZY43p5N1LpGs087w6JxH+5ZkkbmNN2CDS9in0cM7SHtBtcL426XHoyHRD0uOV1cXLtwc/DJNx1nwB8U6To/VZNPriGsmFB/svpGDURysbJG4OYcg+6+IunTO00wkZ8wX0z8Ieuz67oMbdQS47QRa3ycT0sEbSQeyZkjnO29lUZKC0J/MII2qotiSxfucpCUukJ24pQRvJ5RNcfluhygldgk9v+6RuqBUVkua27BICIupBIX2fYhC4+sNPdDuJdfcpjl9E5CAvl5wnDj5rR2Jz/AEhc4AgEpfuFgi+EBOeS8uPB4CSQyc8DCSCZ2wjLUiwhpc33TCgTeaUjcwgs9+EAiqGOPbumG7LnE4wEbGglzsiuyG3ONggfRAzcFrskA+6Isa4VxZ5Scy3Zfj2SaSyIx7fVeL5QIAOcRZBPFH2TBzgTZsNCL1ittc8/ROMue1oxVEIAhsxuBOTwERJbtjBcQ8cn3T0HYZQrlM0kPFDcAL/hBCW7iWOPfB91I5xe4UOMFFI1rZg4Ct2QPqgc7YQR6r7IOH+NGldqPAurYXDZFTie/NL598P6B+t1Gl0cQvzJAD/a+h/jE6SLwNqqF+Y5odXZeT/DLQtd1WCZzcNdgpbrFfjm8nrfSdJH07psOmbQDGC1N/qccbTVmkUzHS0wEjsVa0eihYRbR/K4P16k80ytT4q/Bx7zpJX1wdppUB8QQ5+yXRPjaTgrp+pRaMaclzWlneha4DrMvSI5yAA033C1yuorjPtdOu0/U9L1aIOBIPt3QziFrnjbVj3XN+H3xvnadORtPsur1mlYNMZXEl+3ssvtttq41jRzR6eMi6p3FrnOu9Yhjc78wBt9yq3iXqv4V0ga4UF591HVydRmMbS42eApxm05XTp5fEvTA4tdqGB33Qfj9PqBccjSPcFYWh8FzahgllBAP1U0vhp+hzDI8V2JU3GMplltssojBu1heONAdR0ozN5jyrWgl1Mbg2XhXurs8zpGob7sKtx9VTk7jx6IHzw0Dkr6G+ERkg6EzeG5+WvZeAthP+pNjaLt1f5X0H4Vc3S9KgiYNoDRhdlu3mX16BHqLDSp2TCwaXPaXUucVowy7uTkKENZrwHA3jlGJdxIKoRy2A0lT7hfGDwgsxu9R+4RB37rKrxO3OFXyj3emicgoJ99ixgpNNkOrPdQtdbQfqjcSHkIJcFoPJ4UhNhpvhVw4A37co43cgY+iA3WDV2OUkm1ZBPCSCyfS04BBRtAAIOBV/yncDigk9tuwcVx7oIxvDwex4ROO45sVwPdIscACcBMLL6vg8oEQaDrsg8Ir305zfTXKYtDn1eBkqRovGdtVSAG20c4vhPuDnvND+0nu9JFAFraykxoHqP3QOQDQA4P9odzjgc8Ao7txDbv5rQRi2OsWQ7CASxxAH7mnKVHyWl1Da7kd053AGgQS3kd0hGN7QCSwCgg534k6Q6rwbromm3BgI+uV578OumiPTxyEcZ47r1jrMMeo6ZqInFrTtPJ5XI+GdIdN04B7KIcR/lZ8l1G3DN5NeIUbWZ13Va2GMugY6Qj5WN4P3K14BYwEcgZVPDSFyfr0sdR5L42d42l0UcsMrmtfYMURI2/yuP6F0/rT3THqs8pNencbsr37W6Vj4z5crQ09jlYkXhmCbV+Y9xcLugtbl0YY6u1D4a9Nlg0r5tY0jjYux6mQ3p7nX24TQaePTsEbOG9lT6s9x0z2k4pZWtpPtk8c8fD857mGxeVz/RWg6tscLDJLz6sBdL4kiMmrkacgrO6bphDMCaB7FTx2fqOTG/iLW+PNT0x/wCEfoIXOY4tIDzde/CtQeI4tfEHOY6N7sljv+yPqnSNFq3edJpA59ZcFSk6XDI5pDS0sFNPFLS3FhjjlvtqwOilotAyptc3/wBPlaBy2lU0kLogNxBHutB4D4C3tSpj6jkjzXpmh8zxPExzcb7K9b0koYGtaeBhcL0/TNHiZ7iMNbY+662N22srrl6eZn1XTaLVOx7rZ004NWVx2knO7BW7opSQFZV0sEgO0WrTJXbsjIWPp5XYV6CQkV3tBotlrgcZRbwTZ7qq1+53spAcV7ZQTtIsZxSNrsglV2kNohSty3+UFizz9U4Jy7uomm2V3T3QAQSF2SUlGcN9SSDYcznPGQkLsVR72myeU7WEA04EeyBSWB796TZ3AigB7J2nu7JOKTltPB/wUA0Gt3GsnKcUXY5/wmc0+YQeCna2z70EC2eraTz/APlMHW5xGQMJzZeSceyZrbAFAUbQSuEbHNLgQTwo9rgcHAF2jcSQC4H0lDMHuc0NBqkDEmR9nAAxSTtxNNoAH/Cd17Wiqf2+ibY7zXWTXCDA8aSRaXpf447vy3Zb7hZ/TNVBqunRywCmvG4JfFBs82h02igOZX7SqnR2sgDdC035EYBPuVy817ej8bCfTboNJHbeU2q0pc0lrSVJo3NoAmlalniaw91SabbrCZp5L9WPupmSRxO2g272Cz+vdXbADtNH2QdBE2q07p5LG75bTbXW521jG91ufI2Np4BKq9TZodPp/XMXvPZcz4l8Nda6t1Bjm9Slggb/ALHkKn1+LVdO00UHny6l7G/MckppaTTn/EUUEmtlMTs2seI7ZmxSgC+Cud6y3qz+q/ijqpmtDr2AkK1qtdPqJYAGEOYck91P1kJbfXWwxSxi2+oInxbhZaCrHSXuk0jS72Us7AGkgLK91axlSR7XcYRF7Wxmz2Vh4sEFZ+vkbDCXPNZpXl0xs3dKVxRa10m2i8AE+y0GvsDK5OI6jXdbMUhcI4zde66qJuGhdfH4835OMxz1F/S2CtvQPJoWsbTto2tXR2ADeVdztrTPJwtKCTAFrJ0zqAtaOnN0g0YzYyVKw5NnCqMJ/hTsNu9ggs2NooYUjX/tBwq122vqpGvAaW0gsBxBPak7c84woWmwPspWn0UeUBglwASQtJHHCSDcIG02aTMNNoA+9pDaRnBRA3e7g8IBafXnn3TkDdbgT7BMWEDuSnp11aBOLnHN0OyYEmuxPYBFJTSALIKLZTQSMoBLRsF5IHdNuBduqhwERa9u4k7sJ2sbsF/NzSAS4v8AUBfZOx5bCc1QTDL/AKdkUbWk+s+nsEAXvILrrnKcGhfLQ3CTxigKISv0iwc9kGR4h0bdVoo57zC7e2z/AB/3WJ0zQzxGWaVn6mQV1WtjD9DIxoyc0sgySGAh/pDRSw5cdu74ufVivbgMFV9fq/LicN3qAtWmMtu7sVW1WjMscrqyWlcvbux17XI9P0+o631Jz3kjTRuz/wAy7WGB7ImxRlsbBhYuhGq0HSHjRQB8rQS1p7lU/CI6v1rzpevaj8CGkhsLcH+1rhiZ5dOwkMUEG3zWucR3K5aUh2ue6cNLM1a6XT+GuizGO9fK4+WS78zvhc31zwjvjlk0vVHsYHEAHKvcayx5sHEeI9Hp36l3ltaAT2XPT6R0broFa+v6V1LTm26tsr9xAB9lzg6813U3dMnjd5rTVjgqLj01nJL46jw9q2FvlPweyu6qQBxrhYWj0051MbmNIJcP6Wh1B/l6ksJ4WOu2l8J7txXP+M5xFoQ2/U5wpbAc4uu8d1la8aafVfnU89mnsr670x3JLUPQYnPH4p49RYBdLbhHCg08YZGGigK7K1EACAuzGajyeXP75bX9OLwtPSsqlnacZGVqaYHBUs1+CxlXoCcUqcHZXIRgILkZNCypw4/yqjeynbfNoLDHG8qRtO5pQMNkKVhygmBrhSNKh7AhSA8AC0EgOKCSDN4wkg3wbP1PdEaJFdk+2sYFJD5fSUCe4kYwmbuObGBlHQ5SDRZPvhALw5zWuoDOAjdd4Bscp+c9mpCy4kntkIGLjZ+gTC3naKGOUqN3V2j4PsAEAOa3YM5GQED+RX7sqV2HA3dhRva5zAAMoCdbiCCLPdRudby73wApHN2Hk2EzgdtkY5CAWNBpr/mIsqtLo9O+Y74wb7dldIwA3J5QEev6n/CjW0y2MNzWRSviuw00FOGNLOOQq/UCGa9wJ7f5UkcltpceU/p6eGW8YqRxiN5FYtSv0MExEhaAieCTlLzajpuSry6aes/qcMcMdRNLT7hcp1TqE0DHRtc/PIBXW60F97iAuW6rp2295OeyXJpjqzxxuqbPNKXl7mj7qrpdBp4tV53ltdITlxGVr6qMkkN7qjIDHjuq+osjV0MsUVykAlox91kTl02ofMeSUo5Hnc26baIcUVEhcukZa7yz7lUYtAPOEsl2FswxFwusInQYXRhx/tedy813pTrj+lOxp3BOY6KlgbQC1cq3phwtTSAWAqGmYbBWjp2erlBehHcq3CqkQIVyEIJm3YU7VE0WpQMIJGKUHPCiaMBSNoBBLHxlSDmwVE04RtukElpIRZ5SQdKLcMkBC0bSQb4RW3j/AAnLXXnjtaBWKAKIVwEPIs89kTQO9WUDRkkbXJ8WSL5THueyd5OwVQCBgTtDqrKkIaAbOO6AE2W1gZtEbcCLQDX7iLACc49XZO3EeP4TVznlAzCRIO9FE8l9dr9kLDcjiQkwktAGSeUDBpaPfKUtbRXd2UT/AJAazaCUgluKBNJD9c/1Y79ZI5o+U1aqRzEUL4V2VrXzybDguKztXC6N7i1cuXr0+OaxXQ6xYKhkbJuNDCz49YWEtfhS/wCoANw4EK31TjlrJDrJQJAxzvUsXqbXAm8otdrQ3Vuf7rN6p1RnkuokuKr9LW3/AExjK1UojJJWXPIZHJTSyyyEkEBCWuLhtH3V5x6ZZcsvg4x9kYbmyihjr5k0p3Da0kKLNVXe41oIR+Haa5FpPitXtJEPwjBX7QnfFjhbzx52XtZbohaNkVjAVsxAXhSRQgDhSpEcEdDKvaYZCFkfalYhZSJWIuFbiFgKvE3NKzFgAIJWYKlj+qgAkLhRbV91ZqkBdsJ2+10UwRUb+iAmAgc2pbKjBoKQZQE0pJBJB09evtwmcfTzZQOcHOAAA90W68ICbhooZSstBP8AWEwNiijyW2MIB5PqwKT5Izx2S9VCyiAFFALctdffhE1vou6vCE3Te9dkdPxjBQN7C+E7bvI/lHVCjnNp8NbuAvKCKX0GzlpT7fLj3EkvPKeVvpvkHJRNbuAb/n3Tw7REE0S7+kg0vxzz/CdjKJvuVd6bpDqPNIBoNNfU0klvhvVjk/LeLDcU5NqoQaxmlZYfzXxuaWva4gtKeQdiuXLqvSxu505vWaRxcfSC1Zer0Lw3c1zgPZdbJCC+kjoGvb8qmUyrzjVad4JDiVmamKrXoPUulgF1NC5fqGh2vPpV5mrZK5hzHG8J2RuGThXZGU4ilBLTc2rXPakx0hfgcqMY59073XlPoopNbr4tJCCXPNfZZz+rpvdY47dfpY70UEnALUz46K3dXpGQaCKBo/TaAssxksBDTS6bjY8y5btVBHzhGyNS1XZEKA4UREM1lKWMUeEmi1MwUgkjAPqU0beFGwYU7AMIDYFIAQmbSMBAmgKQIQPZGB2KB2i0Qx2TBEgcXaSQSQdIACAMk904raHGkBdWBynrBJN/RAV7Tk2O6MOJF3jsFGyuCFI0A59kCbkbePcog2s3/CQybP8A0T2CMIFeKopxkWSRt7Jm2URa7c0gikDkG8clJwwKtLcLN8hO1kjxta2vqVbHC5XpGWUx9IVt5RxRyPcAxhr3VvTaMXufkrT0+nYMDC6Mfja7rDL5H5FHT9OBbchsnlbGihbHp6a0AfRPHCQCFNpmnaWlXsmPUYXK2ud8T+HvxV67QkM1LRkdnrjdPq2SOdG8bJWHa5h5BXqxbXdeQfE7RzdI8RM6nEC3T6k0+uA73XLzcUs3Hf8AF57LqtEMB9SmhIbgrN6ZrWTwj1AlW5HGgQuPWnfewdSDSwnC5Pq3lU48LodY8mJwXEda1RD3MKSbWnjG1Zb5jjaytQ8Od9Fb1snoNDJUfRem6nqmubp4Wk3yfZX+lvULlJN1BHDLO9sUDC97jQAC9D8GeGmdLhGq1LQ7VSCz/wAv0Wn0Hw7o+kx7tokmrLitVuSXHhd3B8a49153yPlfb+cWbq2h2oLSMAKKLThsQG3kq15Zl1RrhWXxgENpdFktc8y6ZE/TWPG5ooqjN0+aO3AWF1bIvTdYUMsIJys7xS+Ezco0EGiKP2UrCLoroXaCJ/zNGVW1XRi0b4XH7LHLhs8aTOM+OqwpWAHlB5UkTiHtRMN5tY2WetN7S0eykYccIWnCJpQSAZRD3CAE9kdgIHCIZQ37p/sUDpJwbSQdABd2U/YDsnFDIQlocfUSPsgka2vujOG1eUAdTcWUbKIyp1oID1Z7owMZGEJ4AOAETA5xAaL+qYy5XURbJ6TcE5oFHHHI823+FNBpCQHSdlah27trRgLr4vi2/wCnNyfIk8RwaHG45KmDHRftV2ClNJEHssLqxmPH05ssrkrQODmq5CSHBUhGY3mlZgdZCnPxG9NOMYtPtp25v8oYPlRuO0Ehcd7Xhne65z4gdLb1Pw3qotm57WF7PoQt3Tv8yN4JyCikaHROjcLtpFKP/jTDKy9Pnbw1rngeVJYfGdpH1XbaaTzoA4ZXFdXhbpfGeugiaWsEpoLreivqCnLk5JJXr45WyK/VXOZE4twuB6o1753Od7r0XqTWvBXKdX0zWg0BlZxpb04+WMvftC9S8G9Kg6d0aGRrR50otzlwkekJlBrFr1DQjb03TAC6jC6/jYy5duT5eWsejT3uDQhcKbtGSp2xPdbnBSMiDMnLl6NeZFTT6fy2lzvmKcxnfauiJzxdJ44C91AKn1X2rhvppIQ43FaQ02xvqCq6kgekDCn6I2qBu5+FowwNcyqVfSR7pAKW1BBQGEkkRth6rprHWdvKydT0kAkswV2skHp4VObTCzhRlw45rY8ljh3QTREhzbCZrhX1XXy6IO/aFn6rpUb+G0VzcnxbPG+PKxGu9yjBxypNT0yeP5BuCrHdGQHAgrmywuPrWWVMMhEOFC2XNAog4dlVKVhykhFXYKSDpjgcoTW26/lOCXc9km7nelgspJbejqemZeACQQpYmuLtozfdWNNotzg+S/sFfZA1oFNAXZxfEt7yc/J8jXirDpNxt5vCuwxMaMNCNjDaOiF248OGLjy5cskepOyJxHsoulgPBJ5Ta91NpQdKlLJCCeStNdKyNcRkcFXNJlpaVAw2LCsacUVz5piOeI7iog0sdYV5zbUb47FqmOfWqmp9NJbc8qWQ+klUoLD1ZmeBGb9llZ2tKoaabytU6z6SVoOdYx/CwpXVKTfdamikEkOStuXj1NxEyec9f8D6rV+IdR1OCQNdIbLTwVEemdR0Q2v0zjXJC9PfE7kZUE+kbMM4K58sMMu66cPk5Y9OCHh/qGq0zJm7GB4sA8rO1ngnqUzjumjC9Q8prGtYf2ilT6hKyJl4U4cGO035efjzaDwY6B4OpnBA5DV0sjdJptBFHHHTgKRazU73E2qWyXUSjmuy6cOLHG7jLPmyzmqdhLzhWItOXlWdPpNjBYolaWl0m0C6WjG5K2l0wa0AtRx6aONxeQFovjaxuKVDWSHaQqo3ds/XzDcQ1Zb7c5WtQdzkEcVnhW0030n6dEd4K6BjBtHvSztFDVFasYwFF0paicz6KCSKzwrzm2opqYwpLs2zpIwAVX8q3cKy5/mOpSiGgrLbUX6dpGWrL1mhjJJLBRW8W5pDqNMHMwEvHL7FpnpyUnSCT+W4g2s7VaeXSyBsnfuu208NuII4WH4sgBLQBlcfP8fU3G/Hy7uqwt9JKs0uadrnEkJLhdLtdLCZ5AznuVsRaVsTQGtQdC02yHzHj1PWm5gwvR+Pxyd1w8/L3qIImgN4ypQ0YFJw0XacH1Lptct7M4BgtKEiSxhBqj6DSDpz7fSn8TEfU4CGkgYWZpSWyhdH1KLdB/C50DZLn3U8eX2g3tG/c0K9AfUs3QGx/C0ocOXPy+piwcpbcUk0olhelkXli7UeoPppTu5VXVupqtj3kfjH1LgH0rmhLsAErM1B3T5WxoW/lj7Lq5L/ACpF+CUO9KnYxpFrPBLZLCuxSgxkrhzx/wDGmNinr5mxAk8rlepap80hF4Wt1yY7i28rGigdK8kArq4sdTtW3aGKB0h4K2enaMAjAT6bTbQDS1NHGBn2V87IjaOXTttoI4Ukke1gLVNI3cSQopHnY4LKZWipK8kEErJ18tYtaMzqaVia59vK1kIrC3P91d07M5VaBtlaWnYaGFbSbVrTN4V6MYCrwNwKV6JgGSs86jGAcKyszqU4ALQVoat4awrntXJ5kpVsJ0vIu9NZv9RV94FUqnTBtZnurpypoqFp3KxEyxkJyylPA3GUuWohUkgDSS3C5PxU4fi42X2tdxPH6SuA8TOJ6wG/7Qq5ZfbFfi9Y2s03mkFtAjlJWeeMJLkvHNuuZPRNKA0CMcAUrH7Sq0WNQQrTfmLV22a6ebbu7BwEAOU7jRIQKwDVEeWfsoOmO/Or6otY70lR9M/XH3VrP5pG7qW7oP4XLakbdQfuutm/Q/hctrh/xJWfB+prU6XloWmwU5ZvSh6AVo3lZ8v+kxOwqTsoGnAUzeFhlFoF3FqprOLKtu7qhrDQNq3HOz8Ys5/4hbWi/SBWC516g/db+h/RC6eWdM0rm2ia/wAuJ57BOAouoenRGu5XN/4mMHVO/Eahzr7rW6dog2DcRyFT6fAHzC10LGARhv0WnJn9eksx8ZYapHE6lNqRQKrsBLgFWXcSttw37qpqcMKuDDQFS1xppKjD0y8ZWrkppCx5Xbn2rmvku8qlGNz106RPFvRRXRWlGyqUOjjoXSutAVtoqbTt4pXa2sVfSgWFPqXbY8Lmz/0vj4yOrzbYzSxIbkku+6t9XmJdtBVbQNt9rpk0tPGzpm0wFXA07bUWmaaAKuxtG0hZ53SisObUkb6ICFwpyiedsia+0QvTgGK/ovNuvm+uTewGF6DNMBBk9l511Z4f1PUyA2qTHUaYXtBA2wSklpz6Aks3Rt3xcPMa73V5uXNP0VCQVX0Kvwm2D6Lqz8cH6imHrKjU049RUDzQpMTaprCl039YfdR6t2eVJ0vM4+6vl4fropP0v4XMdQFakn6rqHfpfwuc6o2pr+qw4P1LR6YPygVdcaAVLpn6IVqQquXeSZUkRtWWHCq6fKnulllFpTvNBZ3UHDY5XpDgrM1xtjlfjnYxWmpj910HTnAwhc6/D7Wx0uW4wF0cuO4o1QVH1L/2o+pRNooeoi4Grln+ofir0qP1krYbwqPTowG2r3AVea7yWirrDhQ6dpPqUuqyaSY0CMZU43oEaWb1F+1jleeQG8rD6pKXOcFfjnexlat1k+yfQMLnKOe1f6RESumlrS0sWOE8npVpjBHHZVeYbhYWcy3VUuikFqXWvAYc9lT01h32TdTn2wkqLj/S2N057qDy/Un7q50xmAVmn1zFx91s9Ob6QttdJyvTZ0zbAKtFoDcKLSs9IVmVtMtcuV3TFQm5JPKruIqypNU7JVCaWgcrbHxWoOr6zytO6iOFw0T3S6abUO5e5bPifV1pJBuo1QWKPy+mxQ/uNEqb40w6SwmmAWkgYPTdpLH6xr9noh9QB+itaZ1sr2VPTndA0+ysQEbvuujKOKVO/OVS1LtqsiQBxa45VTXigSow9FHUOsqfpJucUqLiSr3Rx+cFtlNYm+3SE+n+FidVbbrAWz+0LN6gwkHC5OHqrl0t/ooq4aNhZuhcWHaVoNNhWzmqhNAMqUupRRCspPcsLElK+gs/Wfpkqw91upVtZ+kVthNFrGfklW+nybKVdrCSTSmYNjF0fitrdgfuAKl1g3QtCzunTbvStNwDo2rj5MdZJl6Fom0xTyOAUTHBrKVbVagAHKy+tyyW3qCe7fLSkLgMBUdLI47nKdtkrS46R6bUmmkrA1uXkroNbTYHE9gsF35rHFq14u4M6YWQAt3osIEdlYwYTqGtIza32PbDp/Y0tcr1oPrZtvpCWjBkGVnvkdNJjK2OnxFsfqWV/iEQSR+U8rH6xPbdoWz1Fwba5jWPMshpW45vupRaZpc6yt3p7fSMLL0cfutrQN4WuXULWtpgA0FTzV5dlRwiglqXARnK4r3ktGL1KTY7CxtXqRtOVL1zqMIk8lrrd7LA1moIbkrrk/lGPdUOtvGocyI8OdZUEri+Yf7RwgnkLtUG3YAtSRN3v2jJKi+NYkja5/A4SV9jW6eMbqspKukur0Em6KvZW4HWfssnpzi19HutAO2yD2K6M44dn6iS14eMWFB5jpdO7dyFN1HMO5QaSnROr2UY4/zs32o8FaXSf1As94qQhaHSv1ArZ/5TPXQftCqapu5WTwPsoZR6VxYdVptnNaWvV6A3SqPblWdKcLbObiJVwKGZ2CjBICqzyUscJup2Frrem1eYihjPrR6n9Na+VFrLJ2hQST5pS6k0Cs5p3SfytohtdIsHcVvNIMYKwtPTI20VraZxOnFrn5p+ko55KFBZmokLnV7qzqH5VeGPzJx90wmptG2hoYQyIOPdTMAslSNbTAExG1hXNlncq0/FLq0gbpXe9LD0DwGkFXerzhzdtrOiIZnhdnDjZj2raseSRL5wbdIJ/wATK6hG4NWjA8GCN1cuWk0A1gUqZctl0b1GV07S7a3jK1sMjoFJ1AYAUTiVjllcqSs7qTnEOWIIjuJorppSDgtB/hA5kdfI3+lvjbInbD07adS2dAOOFU1RYx+GgfwoTO/ZbXUtbj9or9nTMLQPmCzetakM0zg1w3VjKw5NXN/8jv7WHr9TIXu3SOP3KwnFq7aTLalq7bqXSySDeeLWX+Kkme8ucCASMJtbKakkvgYVDp7iYw0H1OK3k6T40dMxz90tXuNBaOkY2Jhe6rTFgh07GMGaVbUS+Wwlx57KLFpkWv1JdJQKSr6aJ8zi6ikq6W27JhLZcFaYO6MFJJdLhBK9xZtJUfTCRLJGeKsJJKL4j9Q6jExWh0cXIkkoy/w0nraecoXC2pJLixWqrIO6KDmkklt+EWHHCo6hx3Ukko4008HzBS6n9NJJTl6hiazgqjFiUfdJJajZiNsAWzCANKEkljzeK4+qcrvWVN05oMtpJKMv8k9apFBVOoPLISQkkuPD1pfHI6ud0mp25oIS5zpGtBrKSS9LHxVvxx1pIx9VpQ/KAkkuPP8A1SikFBVZXEOSSUYIV5H+pSDLLSSWyGP1V9PUbDcFpJLongpzkgFc/wBQefUkkq5NMGH1W26B7gVX8OfmTtJ/aKCSSnH/ACvk6DVvINeyzmtOq1IBNAdkklKI6DR6eOKMYuwkkko0ndf/2Q==" alt="Pierre Jean, masseur-kinésithérapeute" />
           </div>
           <div class="pierre-badge"><i class="fas fa-check-circle" style="margin-right:6px;"></i> Kinésithérapeute diplômé d'État</div>
         </div>
         <div class="pierre-content fade-in fade-in-delay-2">
           <span class="section-label">À propos</span>
-          <h2 class="pierre-name">Pierre</h2>
-          <p class="pierre-title">Kinésithérapeute Préventeur</p>
+          <h2 class="pierre-name">Pierre JEAN</h2>
+          <p class="pierre-title">Masseur-kinésithérapeute diplômé d'État – prévention des TMS</p>
           <div class="pierre-text">
-            <p>J'aide les entreprises à réduire les troubles musculo-squelettiques (TMS) et à améliorer la performance de leurs équipes grâce à la kinésithérapie préventive.</p>
-            <p>Kinésithérapeute libéral, j'accompagne quotidiennement des patients faisant suite à des accidents de travail ou des arrêts maladie.</p>
-            <p>Si la rééducation est essentielle, le temps pour récupérer et les impacts sur l'activité professionnelle sont importants. Agir en amont devient alors une évidence.</p>
-            <p>Naturellement tourné vers la transmission, je conçois et anime des actions de prévention adaptées aux adultes en milieu professionnel.</p>
-            <p>Mon approche vise à rendre chaque individu acteur de sa santé, en s'appuyant sur la compréhension du corps, l'analyse des situations de travail et la co-construction de solutions durables et pérennes.</p>
+            <p>Kinésithérapeute libéral, j'accompagne chaque jour des patients après un accident du travail ou un arrêt maladie. La rééducation est essentielle, mais elle arrive après coup : agir en amont est devenu une évidence.</p>
+            <p>En entreprise, je rends chacun acteur de sa santé, en partant du travail réel, de la compréhension du corps et de solutions construites avec les équipes.</p>
+            <p><strong>Formation :</strong> parcours INRS « Acquérir des bases en prévention des risques professionnels » (2026).</p>
           </div>
           <div style="margin-top:32px;">
             <a href="#" class="btn btn-primary" data-nav="contact">Échanger avec Pierre</a>
@@ -209,27 +195,13 @@
     </div>
   </section>
 
-  <!-- TÉMOIGNAGES -->
-  <section class="section temoignages">
-    <div class="container">
-      <div class="text-center fade-in" style="text-align:center; margin-bottom:48px;">
-        <span class="section-label">Témoignages</span>
-        <h2 class="section-title">Ce qu'en disent nos clients</h2>
-      </div>
-      <div class="temoignages-empty fade-in">
-        <i class="fas fa-comments"></i>
-        <h3 style="color:#888; margin-bottom:12px; font-family:'DM Sans',sans-serif;">Les témoignages arrivent bientôt</h3>
-        <p>Nos premiers retours clients seront publiés prochainement.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- CTA FINAL -->
   <section class="cta-section">
+    <div class="cta-bulles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="cta-inner fade-in">
       <span class="section-label" style="color:rgba(255,255,255,0.6);">Passez à l'action</span>
       <h2>Prêt à protéger vos équipes ?</h2>
-      <p>Prenez contact avec PPK, décrivez-nous votre demande, une proposition personnalisée vous sera faite.</p>
+      <p>Contactez-moi et décrivez votre demande : je vous ferai une proposition personnalisée.</p>
       <div class="cta-buttons">
         <a href="#" class="btn btn-white" data-nav="contact">Échanger sur votre situation</a>
         <a href="#" class="btn btn-white-outline" data-nav="prevention">Découvrir mes solutions</a>
@@ -247,7 +219,7 @@
 <section id="page-prevention" class="page-section">
 
   <div class="prevention-hero">
-    <span class="section-label" style="color:rgba(255,255,255,0.6);">Nos offres</span>
+    <span class="section-label" style="color:rgba(255,255,255,0.6);">Mes interventions</span>
     <h1>Prévention en entreprise</h1>
     <p>Des actions de prévention personnalisées, adaptées à votre entreprise et à vos équipes.</p>
   </div>
@@ -257,84 +229,101 @@
 
       <!-- Public cible -->
       <div class="public-cible fade-in">
-        <span class="section-label">Public cible</span>
-        <h2 class="section-title">Chaque structure et situation sont différentes.</h2>
-        <p style="font-size:1.05rem; margin-bottom:4px;">C'est pourquoi la personnalisation est au cœur de chaque intervention, afin de proposer des solutions réellement efficaces et applicables sur le terrain.</p>
-        <p style="margin-bottom:20px; font-weight:600; color:var(--noir);">La personnalisation est au cœur de chaque intervention. Nous intervenons auprès de :</p>
-        <div class="public-tags">
-          <span class="tag">🏢 Entreprises</span>
-          <span class="tag">👥 Salariés, managers, directions</span>
-          <span class="tag">🏫 Établissements scolaires</span>
-          <span class="tag">❤️ Structures médico-sociales (EHPAD, établissements de soins…)</span>
-          <span class="tag">🏗️ Métiers physiques et techniques (BTP, industrie, logistique…)</span>
-          <span class="tag">💻 Métiers sédentaires (bureaux, télétravail…)</span>
-          <span class="tag">🏛️ Collectivités et institutions publiques</span>
+        <span class="section-label">Pour qui ?</span>
+        <h2 class="section-title">Chaque structure est différente, chaque intervention aussi.</h2>
+        <div class="public-line">
+          <span>🏢 Entreprises et collectivités</span>
+          <span>🏗️ BTP, industrie, logistique</span>
+          <span>💻 Bureaux et télétravail</span>
+          <span>❤️ Médico-social (EHPAD, soins)</span>
+          <span>🏫 Établissements scolaires</span>
         </div>
-        <p style="margin-top:24px; font-weight:600; color:var(--bleu-fonce);">👉 Objectif : des actions concrètes, utiles et directement applicables.</p>
       </div>
 
-      <!-- Offres cards -->
-      <div class="offres-grid">
+      <p class="public-duerp fade-in"><i class="fas fa-file-shield"></i> Les TMS figurent dans votre document unique (DUERP) ? Je vous aide à passer de l'évaluation à l'action.</p>
 
-        <!-- Sensibilisations -->
+      <!-- Offres cards -->
+      <div class="offres-grid offres-grid-2">
+
         <div class="offre-card card-bleu fade-in fade-in-delay-1">
+          <div class="offre-photo photo-haut"><img src="https://images.pexels.com/photos/7793750/pexels-photo-7793750.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Formateur animant une séance devant une équipe" loading="lazy" /></div>
           <div class="offre-icon icon-bleu">
             <i class="fas fa-lightbulb"></i>
           </div>
-          <h3>Sensibilisations</h3>
-          <p>Créer une prise de conscience rapide et transmettre des clés simples.</p>
+          <h3>Sensibilisation thématique</h3>
+          <p>Une prise de conscience rapide, des clés applicables dès le lendemain.</p>
           <ul class="offre-list">
-            <li><i class="fas fa-check-circle"></i>Comprendre les TMS</li>
-            <li><i class="fas fa-check-circle"></i>Identifier les risques au travail</li>
-            <li><i class="fas fa-check-circle"></i>Analyser des situations concrètes</li>
-            <li><i class="fas fa-check-circle"></i>Faire émerger des solutions collectives</li>
+            <li><i class="fas fa-check-circle"></i>Dos et manutention, travail sur écran, échauffement au poste</li>
+            <li><i class="fas fa-check-circle"></i>Gestes répétitifs et organisation du travail</li>
+            <li><i class="fas fa-check-circle"></i>Santé au quotidien : sommeil, mouvement, idées reçues</li>
           </ul>
         </div>
-
-        <!-- Accompagnements -->
         <div class="offre-card card-vert fade-in fade-in-delay-2">
+          <div class="offre-photo"><img src="https://images.pexels.com/photos/4481329/pexels-photo-4481329.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Salariés au travail dans un entrepôt, vus de haut" loading="lazy" /></div>
           <div class="offre-icon icon-vert">
-            <i class="fas fa-route"></i>
+            <i class="fas fa-magnifying-glass"></i>
           </div>
-          <h3>Accompagnements</h3>
-          <p>Mettre en place des changements durables.</p>
+          <h3>Analyse de poste et observation de terrain</h3>
+          <p>Comprendre le travail réel, pas seulement la fiche de poste.</p>
           <ul class="offre-list">
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Analyse de terrain (observation des postes)</li>
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Bilans individuels personnalisés</li>
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Séances de formation interactives</li>
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Co-construction de solutions avec les équipes</li>
+            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Observation des postes et échanges avec les salariés</li>
+            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Gestes répétitifs, gestes contraires, contraintes organisationnelles</li>
+            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Compte rendu avec des pistes concrètes</li>
           </ul>
         </div>
-
-        <!-- Approche -->
-        <div class="offre-card card-orange fade-in fade-in-delay-3">
-          <div class="offre-icon icon-orange">
-            <i class="fas fa-hands-helping"></i>
+        <div class="offre-card card-bleu fade-in fade-in-delay-3">
+          <div class="offre-photo photo-haut"><img src="https://images.pexels.com/photos/20860581/pexels-photo-20860581.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Kinésithérapeute observant la posture d'un patient" loading="lazy" /></div>
+          <div class="offre-icon icon-bleu">
+            <i class="fas fa-user-doctor"></i>
           </div>
-          <h3>Notre approche</h3>
-          <p>Peu de théorie, beaucoup de pratique.</p>
+          <h3>Bilan kinésithérapique individuel et suivi</h3>
+          <p>Faire le point avec chaque salarié et mesurer l'évolution.</p>
           <ul class="offre-list">
-            <li><i class="fas fa-check-circle" style="color:#e07b39;"></i>Situations réelles</li>
-            <li><i class="fas fa-check-circle" style="color:#e07b39;"></i>Échanges avec les équipes</li>
-            <li><i class="fas fa-check-circle" style="color:#e07b39;"></i>Démonstrations concrètes</li>
+            <li><i class="fas fa-check-circle"></i>Bilan par un masseur-kinésithérapeute diplômé d'État</li>
+            <li><i class="fas fa-check-circle"></i>Conseils et exercices adaptés au poste</li>
+            <li><i class="fas fa-check-circle"></i>Suivi avant / après, résultats anonymisés pour l'employeur</li>
           </ul>
         </div>
-
+        <div class="offre-card card-vert fade-in fade-in-delay-4">
+          <div class="offre-photo"><img src="https://images.pexels.com/photos/6339357/pexels-photo-6339357.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Groupe réalisant des étirements" loading="lazy" /></div>
+          <div class="offre-icon icon-vert">
+            <i class="fas fa-person-running"></i>
+          </div>
+          <h3>Gymnastique préventive</h3>
+          <p>Ancrer les bons réflexes au quotidien.</p>
+          <ul class="offre-list">
+            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Échauffements au poste</li>
+            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Séances de mouvement en groupe</li>
+            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Routines de récupération</li>
+          </ul>
+        </div>
       </div><!-- /offres-grid -->
 
-      <!-- Image terrain -->
-      <div style="border-radius:20px; overflow:hidden; box-shadow:var(--shadow-hover); margin-bottom:64px;" class="fade-in">
-        <img src="https://images.pexels.com/photos/6339336/pexels-photo-6339336.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Groupe de personnes réalisant des étirements musculaires ensemble" style="width:100%; height:360px; object-fit:cover;" loading="lazy" />
+      <!-- Mon approche -->
+      <div class="approche-band fade-in">
+        <div class="approche-head">
+          <span class="section-label">Mon approche</span>
+          <h3>Peu de théorie, beaucoup de pratique</h3>
+        </div>
+        <ul class="approche-list">
+          <li><i class="fas fa-briefcase"></i>Travail sur situations réelles</li>
+          <li><i class="fas fa-comments"></i>Échanges avec les équipes</li>
+          <li><i class="fas fa-person-chalkboard"></i>Démonstrations concrètes</li>
+          <li><i class="fas fa-person-running"></i>Passage à l'action de vos salariés</li>
+        </ul>
       </div>
+
 
     </div>
   </section>
 
   <!-- CTA -->
   <section class="cta-section">
+    <div class="cta-bulles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
     <div class="cta-inner fade-in">
       <h2>Discutons de votre situation</h2>
       <p>Chaque entreprise est différente. Prenons le temps d'étudier ensemble la solution la plus adaptée à vos équipes.</p>
+      <p style="font-weight:600;">Tarifs : sur devis, selon la durée.</p>
       <div class="cta-buttons">
         <a href="#" class="btn btn-white" data-nav="contact">Échanger sur votre situation</a>
       </div>
@@ -363,7 +352,7 @@
         <h3>Articles à venir</h3>
         <p>Des conseils pratiques sur la prévention TMS et le bien-être au travail seront publiés prochainement.</p>
         <div style="margin-top:32px;">
-          <a href="#" class="btn btn-primary" data-nav="outils">Accéder aux outils gratuits</a>
+          <a href="#" class="btn btn-primary" data-nav="contact">Échanger sur votre situation</a>
         </div>
       </div>
     </div>
@@ -373,71 +362,6 @@
 <!-- FIN PAGE ACTUALITÉS -->
 
 
-<!-- ===========================
-     PAGE : OUTILS GRATUITS
-     =========================== -->
-<section id="page-outils" class="page-section">
-
-  <div class="outils-hero">
-    <span class="section-label" style="color:rgba(255,255,255,0.6);">Ressources</span>
-    <h1>Outils gratuits</h1>
-    <p>Des ressources pratiques pour prendre soin de votre corps au travail</p>
-  </div>
-
-  <section class="section">
-    <div class="container">
-
-      <div class="outils-grid">
-
-        <div class="outil-card fade-in fade-in-delay-1">
-          <span class="outil-badge">Bientôt disponible</span>
-          <div class="outil-icon">
-            <i class="fas fa-image"></i>
-          </div>
-          <h3>Infographies</h3>
-          <p>Des visuels pédagogiques pour comprendre les bonnes postures et prévenir les TMS au quotidien.</p>
-          <a href="#" class="btn btn-outline" data-nav="contact">Me prévenir à la sortie</a>
-        </div>
-
-        <div class="outil-card fade-in fade-in-delay-2">
-          <span class="outil-badge">Bientôt disponible</span>
-          <div class="outil-icon">
-            <i class="fas fa-dumbbell"></i>
-          </div>
-          <h3>Routine d'échauffement</h3>
-          <p>Une routine progressive adaptée au milieu professionnel pour commencer la journée sans douleur.</p>
-          <a href="#" class="btn btn-outline" data-nav="contact">Me prévenir à la sortie</a>
-        </div>
-
-        <div class="outil-card fade-in fade-in-delay-3">
-          <span class="outil-badge">Bientôt disponible</span>
-          <div class="outil-icon">
-            <i class="fas fa-clipboard-check"></i>
-          </div>
-          <h3>Check posture</h3>
-          <p>Un auto-diagnostic rapide pour identifier les points de tension et corriger votre posture au bureau.</p>
-          <a href="#" class="btn btn-outline" data-nav="contact">Me prévenir à la sortie</a>
-        </div>
-
-      </div>
-
-      <!-- Lead magnet -->
-      <div class="lead-magnet fade-in">
-        <h2>Recevez les outils en avant-première</h2>
-        <p>Inscrivez-vous pour recevoir nos ressources gratuites dès leur publication + des conseils prévention exclusifs.</p>
-        <form class="lead-form" id="lead-form">
-          <input type="email" placeholder="Votre adresse email" required />
-          <button type="submit" class="btn btn-white">
-            <i class="fas fa-paper-plane"></i> Recevoir les outils
-          </button>
-        </form>
-      </div>
-
-    </div>
-  </section>
-
-</section>
-<!-- FIN PAGE OUTILS -->
 
 
 <!-- ===========================
@@ -448,32 +372,36 @@
   <div class="contact-hero">
     <span class="section-label" style="color:rgba(255,255,255,0.6);">Parlons-en</span>
     <h1>Échanger sur votre situation</h1>
-    <p style="color:#fff; font-weight:600; font-size:1.05rem;">Vous souhaitez investir dans la kinésithérapie préventive, afin :</p>
-    <div class="contact-avantages">
-      <div class="avantage-item">
-        <i class="fas fa-check-circle"></i>
-        <span>Améliorer les performances et la santé de vos salariés</span>
-      </div>
-      <div class="avantage-item">
-        <i class="fas fa-check-circle"></i>
-        <span>Booster votre rentabilité</span>
-      </div>
-    </div>
-    <p style="color:rgba(255,255,255,0.75); max-width:520px; margin:0 auto;">Prenez contact avec PPK, décrivez-nous votre demande, une proposition personnalisée vous sera faite.</p>
+    <p class="contact-hero-text">Décrivez votre demande : je vous réponds sous <b class="count" data-count="48">48</b> h avec une proposition personnalisée.</p>
   </div>
 
   <section class="section contact-form-section">
     <div class="container">
-      <div class="contact-form-wrap fade-in">
+      <div class="contact-layout">
+      <aside class="contact-aside fade-in">
+        <div class="contact-steps">
+          <h3>Comment ça se passe</h3>
+          <ol>
+            <li><span>1</span><div><strong>Vous décrivez votre demande</strong><p>En quelques lignes, via le formulaire.</p></div></li>
+            <li><span>2</span><div><strong>On échange 15 minutes</strong><p>Par téléphone ou en visio, pour comprendre votre terrain.</p></div></li>
+            <li><span>3</span><div><strong>Je vous envoie un devis</strong><p>Une proposition adaptée à vos équipes.</p></div></li>
+          </ol>
+        </div>
+        <div class="contact-direct">
+          <h3>Vous préférez écrire directement ?</h3>
+          <a href="mailto:Pierre.kine@proton.me"><i class="fas fa-envelope"></i> Pierre.kine@proton.me</a>
+          <a href="https://www.linkedin.com/in/pierre-prévention-kinésithérapie" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+        </div>
+      </aside>
+      <div class="contact-form-wrap fade-in fade-in-delay-1">
         <div class="form-title">
-          <h2>Décrivez votre demande</h2>
-          <p>Nous vous répondons sous 48h avec une proposition adaptée.</p>
+          <h2>Votre demande</h2>
+          
         </div>
 
-        <!-- ⚙️ Formspree : remplace XXXX par ton ID après inscription sur formspree.io -->
+        <!-- Formulaire envoyé par Formspree vers la boîte mail de Pierre -->
         <form id="contact-form" action="https://formspree.io/f/xaqgwzko" method="POST">
           <!-- Champ caché : redirection après envoi -->
-          <input type="hidden" name="_next" value="https://ppk-prevention.netlify.app" />
           <input type="hidden" name="_subject" value="Nouvelle demande PPK – Pierre Prévention Kiné" />
 
           <div class="form-row">
@@ -512,9 +440,33 @@
               <option>Autre</option>
             </select>
           </div>
+<div class="form-row">
+<div class="form-group">
+<label for="effectif">Nombre de salariés</label>
+<select id="effectif" name="effectif">
+<option value="">Sélectionnez</option>
+<option>1 à 10</option>
+<option>11 à 49</option>
+<option>50 à 249</option>
+<option>250 et plus</option>
+</select>
+</div>
+<div class="form-group">
+<label for="besoin">Votre besoin</label>
+<select id="besoin" name="besoin">
+<option value="">Sélectionnez</option>
+<option>Sensibilisation thématique</option>
+<option>Analyse de poste / observation de terrain</option>
+<option>Bilans kinésithérapiques et suivi</option>
+<option>Gymnastique préventive</option>
+<option>J'ai un besoin particulier (précisé dans ma demande)</option>
+<option>Je ne sais pas encore</option>
+</select>
+</div>
+</div>
           <div class="form-group">
             <label for="message">Votre demande</label>
-            <textarea id="message" name="message" placeholder="Décrivez votre situation, le nombre de salariés, vos problématiques…" required></textarea>
+            <textarea id="message" name="message" placeholder="Décrivez votre situation : vos postes, vos difficultés, vos attentes…" required></textarea>
           </div>
           <div class="form-submit">
             <button type="submit" class="btn btn-primary">
@@ -529,6 +481,7 @@
           <p>Merci pour votre message. Pierre vous répondra sous 48h avec une proposition personnalisée.</p>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -539,54 +492,7 @@
 <!-- ===========================
      FOOTER
      =========================== -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-logo">
-      <span class="logo-ppk">PPK</span>
-      <span class="logo-sub">Pierre Prévention Kiné</span>
-      <p class="footer-desc">Kinésithérapie préventive en entreprise. Des solutions sur-mesure pour réduire les TMS et améliorer la performance de vos équipes.</p>
-      <div class="footer-social">
-        <a href="https://www.linkedin.com/in/pierre-prévention-kinésithérapie" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://www.instagram.com/pierre.kine" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-      </div>
-    </div>
-    <div class="footer-col">
-      <h4>Navigation</h4>
-      <ul>
-        <li><a href="#" data-nav="accueil">Accueil</a></li>
-        <li><a href="#" data-nav="prevention">Prévention en entreprise</a></li>
-        <li><a href="#" data-nav="actualites">Actualités</a></li>
-        <li><a href="#" data-nav="outils">Outils gratuits</a></li>
-        <li><a href="#" data-nav="contact">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Services</h4>
-      <ul>
-        <li><a href="#" data-nav="prevention">Sensibilisations</a></li>
-        <li><a href="#" data-nav="prevention">Accompagnements</a></li>
-        <li><a href="#" data-nav="outils">Ressources gratuites</a></li>
-      </ul>
-    </div>
-    <div class="footer-col footer-contact">
-      <h4>Contact</h4>
-      <p><i class="fas fa-envelope"></i> Pierre.kine@proton.me</p>
-      <p><a href="https://www.linkedin.com/in/pierre-prévention-kinésithérapie" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px;"><i class="fab fa-linkedin" style="color:var(--bleu-azur);"></i> LinkedIn PPK</a></p>
-      <p><a href="https://www.instagram.com/pierre.kine" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px;"><i class="fab fa-instagram" style="color:var(--bleu-azur);"></i> Instagram PPK</a></p>
-      <div style="margin-top:20px;">
-        <a href="#" class="btn btn-primary" data-nav="contact" style="font-size:0.85rem; padding:12px 20px;">Prendre contact</a>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2026 PPK – Tous droits réservés</p>
-    <div class="footer-links">
-      <a href="#" data-nav="mentions">Mentions légales</a>
-      <a href="#" data-nav="confidentialite">Politique de confidentialité</a>
-      <a href="#" data-nav="cookies">Cookies</a>
-    </div>
-  </div>
-</footer>
+
 
 <!-- ===========================
      PAGE : MENTIONS LÉGALES
@@ -598,14 +504,19 @@
   <section class="section">
     <div class="container-narrow">
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Éditeur du site</h3>
-      <p style="margin-bottom:8px;"><strong>Nom :</strong> Pierre Prévention Kinésithérapie (PPK)</p>
-      <p style="margin-bottom:8px;"><strong>Statut :</strong> Kinésithérapeute libéral</p>
+      <p style="margin-bottom:8px;"><strong>Nom :</strong> Pierre JEAN – PPK, Pierre Prévention Kinésithérapie</p>
+      <p style="margin-bottom:8px;"><strong>Statut :</strong> Masseur-kinésithérapeute diplômé d'État, exercice libéral</p>
+      <p style="margin-bottom:8px;"><strong>Inscription :</strong> Tableau de l'Ordre des masseurs-kinésithérapeutes – Conseil départemental de la Guadeloupe</p>
+      <p style="margin-bottom:8px;"><strong>N° RPPS :</strong> 10111079256</p>
+      <p style="margin-bottom:8px;"><strong>SIRET :</strong> 933 581 589 00035</p>
+      <p style="margin-bottom:8px;"><strong>Adresse :</strong> Résidence La Grovelière, Moudong, 97122 Baie-Mahault</p>
+      <p style="margin-bottom:8px;"><strong>Directeur de la publication :</strong> Pierre JEAN</p>
       <p style="margin-bottom:8px;"><strong>Email :</strong> Pierre.kine@proton.me</p>
       <p style="margin-bottom:32px;"><strong>Réseaux :</strong> <a href="https://www.instagram.com/pierre.kine" target="_blank" style="color:var(--bleu-azur);">Instagram</a> · <a href="https://www.linkedin.com/in/pierre-prévention-kinésithérapie" target="_blank" style="color:var(--bleu-azur);">LinkedIn</a></p>
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Hébergement</h3>
-      <p style="margin-bottom:32px;">Le site est hébergé par un prestataire tiers. Les coordonnées de l'hébergeur sont disponibles sur demande.</p>
+      <p style="margin-bottom:32px;">Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis – https://vercel.com</p>
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Propriété intellectuelle</h3>
-      <p style="margin-bottom:32px;">L'ensemble du contenu de ce site (textes, images, logo) est la propriété exclusive de PPK. Toute reproduction, même partielle, est interdite sans accord préalable.</p>
+      <p style="margin-bottom:32px;">L'ensemble du contenu de ce site (textes, images, logo) est la propriété de Pierre JEAN (PPK), sauf les photographies issues de la banque d'images Pexels. Toute reproduction, même partielle, est interdite sans accord préalable.</p>
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Responsabilité</h3>
       <p>PPK s'efforce d'assurer l'exactitude des informations publiées sur ce site mais ne peut être tenu responsable des erreurs ou omissions. Les informations ont un caractère purement informatif et ne constituent pas un avis médical.</p>
     </div>
@@ -622,15 +533,15 @@
   <section class="section">
     <div class="container-narrow">
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Données collectées</h3>
-      <p style="margin-bottom:24px;">Lors de l'utilisation du formulaire de contact, les données suivantes sont collectées : nom, prénom, email, téléphone, nom de l'entreprise, secteur d'activité et message. Ces données sont utilisées uniquement pour répondre à votre demande.</p>
+      <p style="margin-bottom:24px;">Lors de l'utilisation du formulaire de contact, les données suivantes sont collectées : nom, prénom, email, téléphone, nom de l'entreprise, secteur d'activité, nombre de salariés, besoin et message. Ces données sont utilisées uniquement pour répondre à votre demande.</p>
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Finalité</h3>
-      <p style="margin-bottom:24px;">Les données collectées servent exclusivement à établir un devis ou un échange commercial avec PPK. Elles ne sont jamais cédées à des tiers.</p>
+      <p style="margin-bottom:24px;">Les données collectées servent exclusivement à établir un devis ou un échange commercial avec PPK. Elles ne sont jamais cédées à des tiers. Les formulaires sont transmis par le service Formspree (Formspree Inc., États-Unis), qui agit comme sous-traitant pour l'envoi des messages.</p>
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Conservation</h3>
       <p style="margin-bottom:24px;">Les données sont conservées pendant la durée nécessaire au traitement de la demande, au maximum 3 ans après le dernier contact.</p>
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Vos droits</h3>
       <p style="margin-bottom:24px;">Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Pour exercer ces droits, contactez : <a href="mailto:Pierre.kine@proton.me" style="color:var(--bleu-azur);">Pierre.kine@proton.me</a></p>
       <h3 style="margin-bottom:12px;color:var(--bleu-fonce);">Responsable du traitement</h3>
-      <p>PPK – Pierre Prévention Kinésithérapie · Pierre.kine@proton.me</p>
+      <p>Pierre JEAN – PPK, Pierre Prévention Kinésithérapie · Pierre.kine@proton.me</p>
     </div>
   </section>
 </section>
@@ -656,6 +567,55 @@
     </div>
   </section>
 </section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-logo">
+      <span class="logo-ppk">PPK</span>
+      <span class="logo-sub">Pierre Prévention Kiné</span>
+      <p class="footer-desc">Kinésithérapie préventive en entreprise. Des solutions sur-mesure pour agir sur les TMS avec vos équipes.</p>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/pierre-prévention-kinésithérapie" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.instagram.com/pierre.kine" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#" data-nav="accueil">Accueil</a></li>
+        <li><a href="#" data-nav="prevention">Prévention en entreprise</a></li>
+        <li><a href="#" data-nav="actualites">Actualités</a></li>
+        <li><a href="#" data-nav="contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#" data-nav="prevention">Sensibilisations</a></li>
+        <li><a href="#" data-nav="prevention">Analyses de poste</a></li>
+        <li><a href="#" data-nav="prevention">Bilans et suivi</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-contact">
+      <h4>Contact</h4>
+      <p><i class="fas fa-envelope"></i> Pierre.kine@proton.me</p>
+      <p><a href="https://www.linkedin.com/in/pierre-prévention-kinésithérapie" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px;"><i class="fab fa-linkedin" style="color:var(--bleu-azur);"></i> LinkedIn PPK</a></p>
+      <p><a href="https://www.instagram.com/pierre.kine" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:8px;"><i class="fab fa-instagram" style="color:var(--bleu-azur);"></i> Instagram PPK</a></p>
+      <div style="margin-top:20px;">
+        <a href="#" class="btn btn-primary" data-nav="contact" style="font-size:0.85rem; padding:12px 20px;">Prendre contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 PPK – Tous droits réservés</p>
+    <div class="footer-links">
+      <a href="#" data-nav="mentions">Mentions légales</a>
+      <a href="#" data-nav="confidentialite">Politique de confidentialité</a>
+      <a href="#" data-nav="cookies">Cookies</a>
+    </div>
+  </div>
+</footer>
+
 
 <!-- JS -->
 <script src="script.js"></script>
