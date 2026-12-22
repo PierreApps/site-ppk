@@ -22,6 +22,7 @@
 
   <!-- CSS -->
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mouvement.css" />
 </head>
 <body>
 
@@ -81,9 +82,6 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="hero-spot" aria-hidden="true"></div>
     <div class="hero-content">
       <div class="hero-badge">
         <i class="fas fa-circle"></i>
@@ -92,6 +90,7 @@
       <h1 class="anime-mots">Vos équipes en <em class="accent">mouvement</em>,<br/>pas en arrêt.</h1>
       <p class="hero-text">Prévention des TMS en entreprise par un kinésithérapeute : sensibilisations, analyses de poste et bilans, adaptés à votre terrain.</p>
     </div>
+    <canvas id="scene-hero" aria-hidden="true"></canvas>
     <div class="vague vague-bas vague-gris" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path class="v1" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/><path class="v2" d="M0,50 C240,10 480,90 720,50 C960,10 1200,90 1440,50 L1440,80 L0,80 Z"/></svg></div>
   </section>
 
@@ -119,6 +118,7 @@
     <div class="vague vague-haut vague-gris" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path class="v1" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/><path class="v2" d="M0,50 C240,10 480,90 720,50 C960,10 1200,90 1440,50 L1440,80 L0,80 Z"/></svg></div>
     <div class="choc-inner fade-in">
       <div class="choc-amount"><span>Plus de <b class="count" data-count="80">80</b> %</span></div>
+      <canvas id="scene-colonne" aria-hidden="true"></canvas>
       <p class="choc-label">des maladies professionnelles reconnues en France sont des TMS (source : <a href="https://www.inrs.fr/risques/tms-troubles-musculosquelettiques/statistiques.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">INRS</a>)</p>
       <p class="choc-text">Chaque arrêt pèse sur vos équipes, votre organisation et vos cotisations. La prévention commence avant la douleur.</p>
     </div>
@@ -196,8 +196,7 @@
   </section>
 
   <!-- CTA FINAL -->
-  <section class="cta-section">
-    <div class="cta-bulles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <section class="cta-section avec-equipe">
     <div class="cta-inner fade-in">
       <span class="section-label" style="color:rgba(255,255,255,0.6);">Passez à l'action</span>
       <h2>Prêt à protéger vos équipes ?</h2>
@@ -207,6 +206,7 @@
         <a href="#" class="btn btn-white-outline" data-nav="prevention">Découvrir mes solutions</a>
       </div>
     </div>
+    <canvas class="scene-equipe" aria-hidden="true"></canvas>
   </section>
 
 </section>
@@ -242,62 +242,48 @@
 
       <p class="public-duerp fade-in"><i class="fas fa-file-shield"></i> Les TMS figurent dans votre document unique (DUERP) ? Je vous aide à passer de l'évaluation à l'action.</p>
 
-      <!-- Offres cards -->
-      <div class="offres-grid offres-grid-2">
-
-        <div class="offre-card card-bleu fade-in fade-in-delay-1">
-          <div class="offre-photo photo-haut"><img src="https://images.pexels.com/photos/7793750/pexels-photo-7793750.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Formateur animant une séance devant une équipe" loading="lazy" /></div>
-          <div class="offre-icon icon-bleu">
-            <i class="fas fa-lightbulb"></i>
-          </div>
-          <h3>Sensibilisation thématique</h3>
+      <!-- Prestations : la scène animée change avec le texte (mouvement.js) -->
+      <div class="recit">
+        <div class="recit-scene"><canvas aria-hidden="true"></canvas><div class="recit-avance" aria-hidden="true"></div></div>
+        <div class="recit-textes">
+          <article class="recit-etape">
+            <h3>Sensibilisation thématique</h3>
           <p>Une prise de conscience rapide, des clés applicables dès le lendemain.</p>
           <ul class="offre-list">
             <li><i class="fas fa-check-circle"></i>Dos et manutention, travail sur écran, échauffement au poste</li>
             <li><i class="fas fa-check-circle"></i>Gestes répétitifs et organisation du travail</li>
             <li><i class="fas fa-check-circle"></i>Santé au quotidien : sommeil, mouvement, idées reçues</li>
           </ul>
-        </div>
-        <div class="offre-card card-vert fade-in fade-in-delay-2">
-          <div class="offre-photo"><img src="https://images.pexels.com/photos/4481329/pexels-photo-4481329.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Salariés au travail dans un entrepôt, vus de haut" loading="lazy" /></div>
-          <div class="offre-icon icon-vert">
-            <i class="fas fa-magnifying-glass"></i>
-          </div>
-          <h3>Analyse de poste et observation de terrain</h3>
+          </article>
+          <article class="recit-etape">
+            <h3>Analyse de poste et observation de terrain</h3>
           <p>Comprendre le travail réel, pas seulement la fiche de poste.</p>
           <ul class="offre-list">
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Observation des postes et échanges avec les salariés</li>
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Gestes répétitifs, gestes contraires, contraintes organisationnelles</li>
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Compte rendu avec des pistes concrètes</li>
+            <li><i class="fas fa-check-circle"></i>Observation des postes et échanges avec les salariés</li>
+            <li><i class="fas fa-check-circle"></i>Gestes répétitifs, gestes contraires, contraintes organisationnelles</li>
+            <li><i class="fas fa-check-circle"></i>Compte rendu avec des pistes concrètes</li>
           </ul>
-        </div>
-        <div class="offre-card card-bleu fade-in fade-in-delay-3">
-          <div class="offre-photo photo-haut"><img src="https://images.pexels.com/photos/20860581/pexels-photo-20860581.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Kinésithérapeute observant la posture d'un patient" loading="lazy" /></div>
-          <div class="offre-icon icon-bleu">
-            <i class="fas fa-user-doctor"></i>
-          </div>
-          <h3>Bilan kinésithérapique individuel et suivi</h3>
+          </article>
+          <article class="recit-etape">
+            <h3>Bilan kinésithérapique individuel et suivi</h3>
           <p>Faire le point avec chaque salarié et mesurer l'évolution.</p>
           <ul class="offre-list">
             <li><i class="fas fa-check-circle"></i>Bilan par un masseur-kinésithérapeute diplômé d'État</li>
             <li><i class="fas fa-check-circle"></i>Conseils et exercices adaptés au poste</li>
             <li><i class="fas fa-check-circle"></i>Suivi avant / après, résultats anonymisés pour l'employeur</li>
           </ul>
-        </div>
-        <div class="offre-card card-vert fade-in fade-in-delay-4">
-          <div class="offre-photo"><img src="https://images.pexels.com/photos/6339357/pexels-photo-6339357.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Groupe réalisant des étirements" loading="lazy" /></div>
-          <div class="offre-icon icon-vert">
-            <i class="fas fa-person-running"></i>
-          </div>
-          <h3>Gymnastique préventive</h3>
+          </article>
+          <article class="recit-etape">
+            <h3>Gymnastique préventive</h3>
           <p>Ancrer les bons réflexes au quotidien.</p>
           <ul class="offre-list">
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Échauffements au poste</li>
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Séances de mouvement en groupe</li>
-            <li><i class="fas fa-check-circle" style="color:#2d9e6b;"></i>Routines de récupération</li>
+            <li><i class="fas fa-check-circle"></i>Échauffements au poste</li>
+            <li><i class="fas fa-check-circle"></i>Séances de mouvement en groupe</li>
+            <li><i class="fas fa-check-circle"></i>Routines de récupération</li>
           </ul>
+          </article>
         </div>
-      </div><!-- /offres-grid -->
+      </div>
 
       <!-- Mon approche -->
       <div class="approche-band fade-in">
@@ -318,8 +304,7 @@
   </section>
 
   <!-- CTA -->
-  <section class="cta-section">
-    <div class="cta-bulles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <section class="cta-section avec-equipe">
     <div class="cta-inner fade-in">
       <h2>Discutons de votre situation</h2>
       <p>Chaque entreprise est différente. Prenons le temps d'étudier ensemble la solution la plus adaptée à vos équipes.</p>
@@ -328,6 +313,7 @@
         <a href="#" class="btn btn-white" data-nav="contact">Échanger sur votre situation</a>
       </div>
     </div>
+    <canvas class="scene-equipe" aria-hidden="true"></canvas>
   </section>
 
 </section>
@@ -373,6 +359,7 @@
     <span class="section-label" style="color:rgba(255,255,255,0.6);">Parlons-en</span>
     <h1>Échanger sur votre situation</h1>
     <p class="contact-hero-text">Décrivez votre demande : je vous réponds sous <b class="count" data-count="48">48</b> h avec une proposition personnalisée.</p>
+    <canvas id="scene-salut" aria-hidden="true"></canvas>
   </div>
 
   <section class="section contact-form-section">
@@ -617,7 +604,15 @@
 </footer>
 
 
+<!-- Transition entre les pages -->
+<div class="rideau" aria-hidden="true">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="rideau-fond" d="" /></svg>
+  <canvas></canvas>
+  <div class="rideau-nom"></div>
+</div>
+
 <!-- JS -->
+<script src="mouvement.js"></script>
 <script src="script.js"></script>
 
 </body>

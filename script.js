@@ -33,7 +33,27 @@ document.addEventListener('DOMContentLoaded', function () {
   // ===========================
   // NAVIGATION ENTRE PAGES
   // ===========================
+  const NOMS = { accueil: 'Accueil', prevention: 'Prévention en entreprise', actualites: 'Actualités', contact: 'Échanger sur votre situation', mentions: 'Mentions légales', confidentialite: 'Confidentialité', cookies: 'Cookies' };
+  let pageCourante = 'accueil';
+
+  // Passe par la transition animée (mouvement.js) et note la page dans l'adresse,
+  // pour que le bouton « retour » du téléphone fonctionne
+  function allerA(page, depuisHistorique) {
+    if (!NOMS[page]) page = 'accueil';
+    if (!depuisHistorique && page !== pageCourante) history.pushState(null, '', '#' + page);
+    if (page === pageCourante) { window.scrollTo({ top: 0, behavior: 'smooth' }); fermeMenu(); return; }
+    const change = () => navigateTo(page);
+    if (window.PPKTransition) window.PPKTransition(NOMS[page], change); else change();
+  }
+  window.addEventListener('popstate', () => allerA(location.hash.slice(1) || 'accueil', true));
+
+  function fermeMenu() {
+    mobileNav.classList.remove('open');
+    hamburger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+
   function navigateTo(page) {
+    pageCourante = page;
     // Masquer toutes les pages
     document.querySelectorAll('.page-section').forEach(p => {
       p.classList.remove('active');
@@ -45,7 +65,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (target) {
       target.classList.add('active');
       target.style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     // Mise à jour nav active
@@ -54,9 +74,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Fermer mobile nav
-    mobileNav.classList.remove('open');
-    const spans = hamburger.querySelectorAll('span');
-    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    fermeMenu();
+    document.dispatchEvent(new Event('ppk:page'));
 
     // Re-trigger animations
     setTimeout(triggerFadeIns, 100);
@@ -66,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-nav]').forEach(el => {
     el.addEventListener('click', function (e) {
       e.preventDefault();
-      navigateTo(this.dataset.nav);
+      allerA(this.dataset.nav);
     });
   });
 
@@ -75,6 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!p.classList.contains('active')) p.style.display = 'none';
   });
   document.getElementById('page-accueil').style.display = 'block';
+  if (NOMS[location.hash.slice(1)] && location.hash !== '#accueil') navigateTo(location.hash.slice(1));
 
   // ===========================
   // SCROLL INTERNE (boutons discover)
@@ -216,6 +236,12 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     t.classList.remove('fade-in');
   });
+  // « mouvement » : chaque lettre ondule (le mot reste lu normalement par les lecteurs d'écran)
+  document.querySelectorAll('.hero .accent').forEach(m => {
+    const mot = m.textContent;
+    m.setAttribute('role', 'text'); m.setAttribute('aria-label', mot);
+    m.innerHTML = [...mot].map((l, i) => `<span class="lettre" aria-hidden="true" style="--l:${i}">${l}</span>`).join('');
+  });
   const obsRevele = new IntersectionObserver((entries) => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add(en.target.classList.contains('section-label') ? 'label-actif' : 'revele'); obsRevele.unobserve(en.target); } });
   }, { threshold: 0.3 });
@@ -229,19 +255,6 @@ document.addEventListener('DOMContentLoaded', function () {
   triggerFadeIns();
 
   if (!reduceMotion) {
-    // Parallaxe du haut de page + projecteur qui suit la souris
-    const hero = document.querySelector('.hero');
-    if (hero) {
-      window.addEventListener('scroll', () => {
-        if (window.scrollY < window.innerHeight) hero.style.setProperty('--para', (window.scrollY * 0.35).toFixed(1) + 'px');
-      }, { passive: true });
-      hero.addEventListener('pointermove', (e) => {
-        const r = hero.getBoundingClientRect();
-        hero.style.setProperty('--sx', (e.clientX - r.left) + 'px');
-        hero.style.setProperty('--sy', (e.clientY - r.top) + 'px');
-      });
-    }
-
     // Image inclinée en 3D au survol
     document.querySelectorAll('.impact-image').forEach(box => {
       box.addEventListener('pointermove', (e) => {
