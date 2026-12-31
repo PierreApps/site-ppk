@@ -1367,3 +1367,30 @@ h1 { font-weight: 700; }
 .offre-photo { height: 110px; }
 @media (max-width: 768px) { .offre-photo { height: 100px; } }
 .offre-photo.photo-haut img { object-position: center 15%; }
+
+/* --- Défilé de photos d'interventions (31/12) --- */
+.defile { position: relative; min-width: 0; }
+.defile::before { content: ''; position: absolute; inset: 18px -14px 38px 18px; border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--bleu-pastel-2), var(--bleu-pastel)); }
+.defile-piste { position: relative; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-lg); box-shadow: var(--shadow-hover); background: var(--bleu-pastel); }
+.defile-piste::-webkit-scrollbar { display: none; }
+.defile-piste:focus-visible { outline: 3px solid var(--bleu-ciel); outline-offset: 3px; }
+.defile-vue { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.defile-vue figcaption { padding: 14px 20px 15px; line-height: 1.3; background: linear-gradient(120deg, var(--bleu-pastel), var(--bleu-pastel-2)); }
+.defile-vue figcaption span { display: block; font-size: .875rem; font-weight: 500; color: var(--bleu-azur); }
+.defile-vue figcaption strong { display: block; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--bleu-fonce); }
+.defile-vue img { width: 100%; aspect-ratio: 10/9; object-fit: cover; }
+.defile-commandes { position: relative; display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 12px; }
+.defile-points { display: flex; }
+.defile-points button, .defile-pause { height: 44px; border: 0; background: none; cursor: pointer; color: var(--bleu-azur); }
+.defile-points button { width: 32px; display: grid; place-items: center; }
+.defile-points button::before { content: ''; width: 10px; height: 10px; border-radius: 5px; background: #8fb3c6; transition: width .3s var(--ease-doux), background .3s; }
+.defile-points button[aria-current="true"]::before { width: 24px; background: var(--bleu-azur); }
+.defile-pause { width: 44px; font-size: .85rem; }
+.defile-commandes button:focus-visible { outline: 3px solid var(--bleu-ciel); outline-offset: -4px; border-radius: 10px; }
+@media (max-width: 768px) { .defile::before { right: -10px; } }
+@media (prefers-reduced-motion: reduce) { .defile-points button::before { transition: none; } }
+/* Une seule colonne (téléphone, tablette) : espaces réduits de moitié au-dessus et en dessous du défilé */
+@media (max-width: 1024px) {
+  .impact { padding-top: 28px; }
+  .impact-grid { gap: 11px; }
+}

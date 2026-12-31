@@ -99,8 +99,34 @@
   <section class="section impact" id="section-impact">
     <div class="container">
       <div class="impact-grid">
-        <div class="impact-image fade-in">
-          <img src="https://images.pexels.com/photos/36552175/pexels-photo-36552175.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Salarié portant un carton dans un entrepôt" loading="lazy" />
+        <div class="defile fade-in" role="region" aria-roledescription="carrousel" aria-label="Mes interventions en photos">
+          <!-- Pour ajouter une photo : copier un bloc <figure>…</figure>, changer l'image, son alt et le texte. Les points se créent tout seuls. -->
+          <div class="defile-piste" tabindex="0">
+            <figure class="defile-vue">
+              <figcaption><span>Intervention chez</span> <strong>un viticulteur et oléiculteur</strong></figcaption>
+              <img src="images/intervention-viticulteur-oleiculteur-taille.jpg" width="1000" height="900" alt="Un viticulteur et oléiculteur taille un olivier, bras levé, avec un sécateur électrique" />
+            </figure>
+            <figure class="defile-vue">
+              <figcaption><span>Intervention chez</span> <strong>une secrétaire de mairie</strong></figcaption>
+              <img src="images/intervention-secretaire-mairie-ballon.jpg" width="1000" height="900" alt="Une secrétaire de mairie, de dos, fait des rotations bras écartés, assise sur un ballon près de son bureau" />
+            </figure>
+            <figure class="defile-vue">
+              <figcaption><span>Intervention chez</span> <strong>un viticulteur et oléiculteur</strong></figcaption>
+              <img src="images/intervention-viticulteur-oleiculteur-ramassage.jpg" width="1000" height="900" loading="lazy" alt="Un viticulteur et oléiculteur, penché vers l'avant, ramasse des branches d'olivier" />
+            </figure>
+            <figure class="defile-vue">
+              <figcaption><span>Intervention chez</span> <strong>une secrétaire de mairie</strong></figcaption>
+              <img src="images/intervention-secretaire-mairie-assise.jpg" width="1000" height="900" loading="lazy" alt="Une secrétaire de mairie assise à son bureau, la main sur la souris" />
+            </figure>
+            <figure class="defile-vue">
+              <figcaption><span>Intervention chez</span> <strong>une secrétaire de mairie</strong></figcaption>
+              <img src="images/intervention-secretaire-mairie-lever.jpg" width="1000" height="900" loading="lazy" alt="Une secrétaire de mairie fait un squat devant sa chaise de bureau" />
+            </figure>
+          </div>
+          <div class="defile-commandes">
+            <div class="defile-points"></div>
+            <button type="button" class="defile-pause" aria-label="Mettre le défilé en pause"><i class="fas fa-pause" aria-hidden="true"></i></button>
+          </div>
         </div>
         <div class="impact-content fade-in fade-in-delay-2">
           <span class="section-label">Optimisation des coûts</span>

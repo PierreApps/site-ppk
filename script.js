@@ -265,4 +265,63 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }
   }
+
+  // ===========================
+  // DÉFILÉ DE PHOTOS D'INTERVENTIONS
+  // ===========================
+  const DUREE_PHOTO = 5000; // temps d'affichage de chaque photo, en millisecondes
+  document.querySelectorAll('.defile').forEach(defile => {
+    const piste = defile.querySelector('.defile-piste');
+    const points = defile.querySelector('.defile-points');
+    const btnPause = defile.querySelector('.defile-pause');
+    const vues = [...piste.children];
+    if (vues.length < 2) { defile.querySelector('.defile-commandes').hidden = true; return; }
+
+    // Copie de la première photo placée à la fin : la boucle continue dans le même sens
+    const copie = vues[0].cloneNode(true);
+    copie.setAttribute('aria-hidden', 'true');
+    piste.appendChild(copie);
+
+    let finGeste;
+    let enPause = reduceMotion, visible = false, survol = false, minuteur;
+    const actuelle = () => Math.round(piste.scrollLeft / (piste.clientWidth || 1));
+    const allerA = (i) => piste.scrollTo({ left: i * piste.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+    const relancer = () => {
+      clearTimeout(minuteur);
+      if (!enPause && visible && !survol) minuteur = setTimeout(() => { allerA(actuelle() + 1); relancer(); }, DUREE_PHOTO);
+    };
+
+    vues.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Photo ' + (i + 1) + ' sur ' + vues.length);
+      b.addEventListener('click', () => { allerA(i); relancer(); });
+      points.appendChild(b);
+    });
+    const majPoints = () => [...points.children].forEach((b, i) => b.setAttribute('aria-current', String(i === actuelle() % vues.length)));
+    const majPause = () => {
+      btnPause.setAttribute('aria-label', enPause ? 'Relancer le défilé' : 'Mettre le défilé en pause');
+      btnPause.firstElementChild.className = 'fas ' + (enPause ? 'fa-play' : 'fa-pause');
+    };
+
+    // Un balayage au doigt fait repartir le décompte de zéro
+    piste.addEventListener('scroll', () => {
+      majPoints(); relancer();
+      clearTimeout(finGeste);
+      finGeste = setTimeout(() => {
+        if (piste.scrollLeft >= vues.length * piste.clientWidth - 2) piste.scrollTo({ left: 0, behavior: 'instant' });
+      }, 150);
+    }, { passive: true });
+    piste.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      allerA(actuelle() + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    btnPause.addEventListener('click', () => { enPause = !enPause; majPause(); relancer(); });
+    // À la souris seulement : pause tant que le pointeur est sur la photo
+    piste.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { survol = true; relancer(); } });
+    piste.addEventListener('pointerleave', () => { survol = false; relancer(); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; relancer(); }, { threshold: 0.4 }).observe(defile);
+    majPoints(); majPause();
+  });
 });
