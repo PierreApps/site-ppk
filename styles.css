@@ -1274,8 +1274,6 @@ footer a { transition: color .3s, padding-left .3s var(--ease-doux); }
 
 /* Projecteur qui suit la souris dans le haut de page */
 .hero-spot { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--sx, 70%) var(--sy, 40%), rgba(125,211,240,.22), transparent 60%); transition: background .2s; }
-.hero-bg { translate: 0 var(--para, 0px); }
-.hero-orbs { translate: 0 calc(var(--para, 0px) * -0.6); }
 
 /* Étiquettes de section avec trait animé */
 .section-label { position: relative; padding-left: 0; transition: padding-left .8s var(--ease-doux); }
@@ -1341,7 +1339,7 @@ footer a { transition: color .3s, padding-left .3s var(--ease-doux); }
   .mot, .public-line span, .approche-list li { opacity: 1 !important; transform: none !important; filter: none !important; }
   .surligne::after { transform: scaleX(1); }
   .choc-inner .choc-amount, .constat-stats .stat-item, .offre-card.fade-in { transform: none !important; opacity: 1; }
-  .hero-bg, .hero-orbs, .btn { translate: none !important; }
+  .btn { translate: none !important; }
   .impact-image img { transform: none !important; }
   .cta-bulles, .hero-spot { display: none; }
 }
