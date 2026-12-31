@@ -1001,6 +1001,12 @@ footer {
 .footer-links a { color: rgba(255,255,255,0.35); font-size: 0.82rem; transition: color var(--transition); }
 .footer-links a:hover { color: rgba(255,255,255,0.7); }
 
+/* Notes tarifs et paiement : tout en bas, seulement sur la page Prévention */
+.notes-tarifs { display: none; max-width: 1200px; margin: 0 auto; padding-top: 24px; }
+#page-prevention.active ~ footer .notes-tarifs { display: block; }
+.notes-tarifs p { color: rgba(255,255,255,0.7); font-size: 0.82rem; line-height: 1.6; }
+.notes-tarifs p + p { margin-top: 4px; }
+
 /* ===========================
    ANIMATIONS
    =========================== */
