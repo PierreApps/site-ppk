@@ -626,7 +626,7 @@ p { line-height: 1.75; color: var(--text-secondary); }
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-hover);
-  aspect-ratio: 4/5;
+  aspect-ratio: 1/1;
   background: var(--gris-medium);
 }
 .pierre-photo img {
@@ -1049,7 +1049,7 @@ footer {
   .lead-form { flex-direction: column; }
   .lead-form input { border-radius: var(--radius); }
   .lead-form .btn { border-radius: 50px; }
-  .pierre-photo-wrap { max-width: 280px; margin: 0 auto; }
+  .pierre-photo-wrap { max-width: 340px; margin: 0 auto; }
 }
 
 @media (max-width: 480px) {
