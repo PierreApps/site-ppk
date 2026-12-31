@@ -926,6 +926,11 @@ p { line-height: 1.75; color: var(--text-secondary); }
 .cta-section p { color: rgba(255,255,255,0.8); margin-bottom: 40px; font-size: 1.1rem; }
 .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 
+/* Notes de bas de page (tarifs, paiement) */
+.notes-tarifs { max-width: 1200px; margin: 0 auto; padding: 24px 32px; }
+.notes-tarifs p { font-size: 0.88rem; line-height: 1.6; }
+.notes-tarifs p + p { margin-top: 4px; }
+
 /* ===========================
    FOOTER
    =========================== */
