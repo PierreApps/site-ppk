@@ -229,12 +229,9 @@ document.addEventListener('DOMContentLoaded', function () {
   triggerFadeIns();
 
   if (!reduceMotion) {
-    // Parallaxe du haut de page + projecteur qui suit la souris
+    // Projecteur qui suit la souris (pas de parallaxe au défilement : l'image tremblait sur iPhone)
     const hero = document.querySelector('.hero');
     if (hero) {
-      window.addEventListener('scroll', () => {
-        if (window.scrollY < window.innerHeight) hero.style.setProperty('--para', (window.scrollY * 0.35).toFixed(1) + 'px');
-      }, { passive: true });
       hero.addEventListener('pointermove', (e) => {
         const r = hero.getBoundingClientRect();
         hero.style.setProperty('--sx', (e.clientX - r.left) + 'px');
