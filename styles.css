@@ -1027,10 +1027,6 @@ footer {
   opacity: 1;
   transform: translateY(0);
 }
-.fade-in-delay-1 { transition-delay: 0.1s; }
-.fade-in-delay-2 { transition-delay: 0.2s; }
-.fade-in-delay-3 { transition-delay: 0.3s; }
-.fade-in-delay-4 { transition-delay: 0.4s; }
 
 /* ===========================
    RESPONSIVE
@@ -1163,7 +1159,7 @@ footer {
   --bleu-ciel: #7dd3f0;
   --ease-doux: cubic-bezier(.22,.61,.36,1);
 }
-b.count { font-weight: inherit; font-variant-numeric: tabular-nums; }
+b.count { font-weight: inherit; font-variant-numeric: tabular-nums; display: inline-block; min-width: 2ch; text-align: center; }
 
 /* Barre de progression de lecture sous le menu */
 .scroll-progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); background: linear-gradient(90deg, var(--bleu-azur), var(--bleu-ciel)); pointer-events: none; }
@@ -1285,7 +1281,7 @@ footer a { transition: color .3s, padding-left .3s var(--ease-doux); }
 .hero-spot { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--sx, 70%) var(--sy, 40%), rgba(125,211,240,.22), transparent 60%); transition: background .2s; }
 
 /* Étiquettes de section avec trait animé */
-.section-label { position: relative; padding-left: 0; transition: padding-left .8s var(--ease-doux); }
+.section-label { position: relative; padding-left: 0; transition: padding-left .8s var(--ease-doux), opacity .8s var(--ease-doux), transform .8s var(--ease-doux); }
 .section-label::before { content: ''; position: absolute; left: 0; top: 50%; width: 0; height: 2px; background: currentColor; transition: width .8s var(--ease-doux); }
 .label-actif { padding-left: 34px; }
 .label-actif::before { width: 24px; }
@@ -1302,10 +1298,19 @@ footer a { transition: color .3s, padding-left .3s var(--ease-doux); }
 .constat-stats .stat-item.visible { transform: none; }
 @media (hover: hover) { .constat-stats .stat-item.visible:hover { transform: translateY(-3px); } }
 
-/* Cartes offres : arrivée en relief */
-.offres-grid { perspective: 1200px; }
-.offre-card.fade-in { transform: translateY(40px) rotateX(12deg); transform-origin: top center; }
+/* Cartes offres : arrivée en relief, en fondu.
+   La perspective est propre à chaque carte : posée sur la grille, elle déformait chaque carte différemment. */
+.offre-card.fade-in { transform: perspective(1200px) translateY(40px) rotateX(12deg); transform-origin: top center; transition: opacity .8s var(--ease-doux), transform .8s var(--ease-doux), box-shadow .4s var(--ease-doux); }
 .offre-card.fade-in.visible { transform: none; }
+/* Une fois l'arrivée terminée (classe « pose » mise par script.js), les survols reprennent leur rythme vif */
+.offre-card.fade-in.pose { transition: transform .4s var(--ease-doux), box-shadow .4s var(--ease-doux); }
+.stat-item.pose { transition: transform .4s var(--ease-doux), box-shadow .4s var(--ease-doux), background .4s; }
+.public-cible.pose .public-line span { transition-delay: 0s; }
+/* Cascade gauche puis droite, seulement quand les blocs sont côte à côte */
+@media (min-width: 1025px) {
+  .fade-in-delay-1:not(.pose) { transition-delay: .1s; }
+  .fade-in-delay-2:not(.pose) { transition-delay: .2s; }
+}
 @media (hover: hover) { .offre-card.fade-in.visible:hover { transform: translateY(-8px); } }
 
 /* Image impact : inclinaison 3D au survol */

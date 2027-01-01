@@ -117,7 +117,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          const el = entry.target;
+          observer.unobserve(el);
+          el.classList.add('visible');
+          setTimeout(() => el.classList.add('pose'), 1200); // arrivée terminée : place aux survols
         }
       });
     }, { threshold: 0.12 });
@@ -191,7 +194,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const obsCount = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        const el = entry.target; obsCount.unobserve(el);
+        const el = entry.target;
+        el.textContent = '0'; // dès l'entrée à l'écran, sinon on voyait « 80 » retomber à 0
+        if (entry.intersectionRatio < 0.6) return;
+        obsCount.unobserve(el);
         const cible = parseInt(el.dataset.count, 10); const debut = performance.now(); const duree = 1400;
         const pas = (t) => {
           const k = Math.min((t - debut) / duree, 1); const e = 1 - Math.pow(1 - k, 3);
@@ -199,9 +205,9 @@ document.addEventListener('DOMContentLoaded', function () {
           el.textContent = k < 1 ? (cible * e).toFixed(dec).replace('.', ',') : String(cible);
           if (k < 1) requestAnimationFrame(pas);
         };
-        el.textContent = '0'; requestAnimationFrame(pas);
+        requestAnimationFrame(pas);
       });
-    }, { threshold: 0.6 });
+    }, { threshold: [0, 0.6] });
     compteurs.forEach(el => obsCount.observe(el));
   }
 
