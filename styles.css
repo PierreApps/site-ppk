@@ -1424,3 +1424,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 a.appui:not(.btn):not(.logo) { border-radius: 8px; }
 .social-icons a.appui, .footer-social a.appui { border-radius: 50%; }
 .btn.appui::before { background-position: -100% 0; transition-duration: .3s; }
+
+/* --- Carte « Analyse de poste » : montage de 4 photos (01/01) --- */
+/* L'entrepôt garde toujours le même cadrage ; les 3 autres photos se partagent le reste */
+.offre-photo.photo-terrain { display: flex; gap: 3px; background: var(--blanc); }
+.photo-terrain span { flex: 1 1 0; min-width: 0; height: 100%; overflow: hidden; }
+.photo-terrain .terrain-large { flex: 0 0 auto; aspect-ratio: 740 / 440; }
