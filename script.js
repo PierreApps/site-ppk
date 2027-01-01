@@ -66,11 +66,27 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(triggerFadeIns, 100);
   }
 
+  // Liseré au toucher : sur téléphone, il s'allume dès que le doigt se pose (à la souris, c'est le survol)
+  const LISERE_MIN = 150; // durée minimale d'affichage avant de changer de page, en millisecondes
+  let debutAppui = -Infinity;
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'touch') return;
+    const el = e.target.closest('a, button');
+    if (!el) return;
+    debutAppui = performance.now();
+    el.classList.add('appui');
+    const eteindre = () => setTimeout(() => el.classList.remove('appui'), LISERE_MIN);
+    window.addEventListener('pointerup', eteindre, { once: true });
+    window.addEventListener('pointercancel', eteindre, { once: true }); // le doigt fait défiler la page
+  }, { passive: true });
+
   // Attacher événements nav
   document.querySelectorAll('[data-nav]').forEach(el => {
     el.addEventListener('click', function (e) {
       e.preventDefault();
-      navigateTo(this.dataset.nav);
+      const attente = this.classList.contains('appui') ? LISERE_MIN - (performance.now() - debutAppui) : 0;
+      if (attente > 0) setTimeout(() => navigateTo(this.dataset.nav), attente);
+      else navigateTo(this.dataset.nav);
     });
   });
 
@@ -155,6 +171,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // MOTION LÉGER (désactivé si « réduire les animations »)
   // ===========================
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Effets de survol : souris seulement. Au doigt, ils pouvaient absorber le premier appui.
+  const effetsSouris = !reduceMotion && window.matchMedia('(hover: hover)').matches;
 
   // Barre de progression de lecture
   const progress = document.querySelector('.scroll-progress');
@@ -188,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Halo lumineux qui suit la souris sur les cartes
-  if (!reduceMotion) {
+  if (effetsSouris) {
     document.querySelectorAll('.offre-card').forEach(card => {
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
@@ -232,7 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   triggerFadeIns();
 
-  if (!reduceMotion) {
+  if (effetsSouris) {
     // Projecteur qui suit la souris (pas de parallaxe au défilement : l'image tremblait sur iPhone)
     const hero = document.querySelector('.hero');
     if (hero) {

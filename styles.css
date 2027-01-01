@@ -1418,3 +1418,9 @@ a, button, select, input, textarea, label { touch-action: manipulation; }
 .footer-links a { padding: 10px 0; margin: -10px 0; }
 /* La place du portrait est réservée avant son chargement : les boutons en dessous ne sautent plus */
 @media (max-width: 768px) { .pierre-photo-wrap { width: 100%; } }
+/* Téléphone : liseré et reflet pendant l'appui, en même temps que le clic (classe posée par script.js) */
+a, button { -webkit-tap-highlight-color: transparent; }
+.appui { outline: 3px solid var(--bleu-ciel); outline-offset: 2px; }
+a.appui:not(.btn):not(.logo) { border-radius: 8px; }
+.social-icons a.appui, .footer-social a.appui { border-radius: 50%; }
+.btn.appui::before { background-position: -100% 0; transition-duration: .3s; }
