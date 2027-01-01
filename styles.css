@@ -1365,6 +1365,12 @@ h1 { font-weight: 700; }
 .offre-photo { height: 110px; }
 @media (max-width: 768px) { .offre-photo { height: 100px; } }
 .offre-photo.photo-haut img { object-position: center 15%; }
+/* Montage de 3 photos : le portrait PPK reste carré et entier, les photos de côté remplissent le reste */
+.offre-photo.photo-montage { display: flex; gap: 3px; background: var(--blanc); }
+.photo-montage span { flex: 1 1 0; min-width: 0; height: 100%; overflow: hidden; }
+.photo-montage img { object-position: 60% 30%; transform-origin: 50% 0; }
+.photo-montage .montage-centre { flex: 0 0 auto; aspect-ratio: 1; position: relative; z-index: 1; }
+.offre-card .photo-montage .montage-centre img { transform: none; }
 
 /* --- Défilé de photos d'interventions (31/12) --- */
 .defile { position: relative; min-width: 0; }
