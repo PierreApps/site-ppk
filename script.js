@@ -34,6 +34,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // NAVIGATION ENTRE PAGES
   // ===========================
   function navigateTo(page) {
+    const dejaIci = document.getElementById('page-' + page)?.classList.contains('active');
+
     // Masquer toutes les pages
     document.querySelectorAll('.page-section').forEach(p => {
       p.classList.remove('active');
@@ -45,7 +47,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (target) {
       target.classList.add('active');
       target.style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Nouvelle page : on arrive en haut tout de suite. Un défilement animé donnait
+      // l'impression que le clic n'avait rien fait, et bloquait le clic suivant.
+      window.scrollTo({ top: 0, behavior: dejaIci ? 'smooth' : 'instant' });
     }
 
     // Mise à jour nav active
