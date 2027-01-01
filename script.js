@@ -66,8 +66,8 @@ document.addEventListener('DOMContentLoaded', function () {
     setTimeout(triggerFadeIns, 100);
   }
 
-  // Liseré au toucher : sur téléphone, il s'allume dès que le doigt se pose (à la souris, c'est le survol)
-  const LISERE_MIN = 150; // durée minimale d'affichage avant de changer de page, en millisecondes
+  // Liseré au toucher : sur téléphone, le reflet traverse le bouton dès que le doigt se pose (à la souris, c'est le survol)
+  const LISERE_MIN = 250; // le temps que le reflet traverse le bouton avant de changer de page, en millisecondes
   let debutAppui = -Infinity;
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType !== 'touch') return;
